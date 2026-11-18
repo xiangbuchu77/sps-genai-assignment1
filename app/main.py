@@ -84,7 +84,7 @@ class AdvancedGenerationRequest(BaseModel):
 
 
 class EnergyGenerationRequest(AdvancedGenerationRequest):
-    steps: int = Field(default=256, ge=1, le=MAX_ENERGY_STEPS, strict=True)
+    steps: int = Field(default=512, ge=1, le=MAX_ENERGY_STEPS, strict=True)
 
 
 @app.get("/")

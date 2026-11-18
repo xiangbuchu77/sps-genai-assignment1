@@ -1,8 +1,9 @@
 """RGB CIFAR-10 energy model and replay-buffer Langevin training.
 
-Adapted from Module_7_Practical_1_EnergyBasedMethods.ipynb: the first
-convolution accepts three channels; all spatial sizes and loss signs follow
-the course example. Lower energy denotes a more plausible image.
+Adapted from Module_7_Practical_1_EnergyBasedMethods.ipynb for RGB input.
+The optimized variant separates learned convolutions from average-pooling
+downsampling to reduce periodic input-gradient artifacts. The original
+strided variant remains loadable. Lower energy denotes a more plausible image.
 """
 
 import threading
@@ -19,21 +20,34 @@ def _noise(shape, device, dtype, generator=None):
 
 
 class EnergyModel(nn.Module):
-    def __init__(self, base_channels=16, step_size=10.0, noise_std=0.005):
+    def __init__(self, base_channels=16, step_size=10.0, noise_std=0.005,
+                 architecture="strided", sampling_jitter=0):
         super().__init__()
         if not isinstance(base_channels, int) or base_channels < 1:
             raise ValueError("base_channels must be a positive integer.")
         if step_size <= 0 or noise_std < 0:
             raise ValueError("step_size must be positive and noise_std nonnegative.")
+        if architecture not in {"strided", "avgpool"}:
+            raise ValueError("architecture must be strided or avgpool.")
+        if (isinstance(sampling_jitter, bool) or not isinstance(sampling_jitter, int)
+                or not 0 <= sampling_jitter <= 4):
+            raise ValueError("sampling_jitter must be an integer from 0 to 4.")
         c = base_channels
-        self.layers = nn.Sequential(
-            nn.Conv2d(3, c, 5, 2, 2), nn.SiLU(),
-            nn.Conv2d(c, 2*c, 3, 2, 1), nn.SiLU(),
-            nn.Conv2d(2*c, 4*c, 3, 2, 1), nn.SiLU(),
-            nn.Conv2d(4*c, 4*c, 3, 2, 1), nn.SiLU(),
-            nn.Flatten(), nn.Linear(4*c*2*2, 4*c), nn.SiLU(),
-            nn.Linear(4*c, 1),
-        )
+        layers = []
+        for cin, cout, kernel in ((3, c, 5), (c, 2*c, 3),
+                                  (2*c, 4*c, 3), (4*c, 4*c, 3)):
+            layers.extend((nn.Conv2d(cin, cout, kernel,
+                                     1 if architecture == "avgpool" else 2,
+                                     kernel//2), nn.SiLU()))
+            if architecture == "avgpool":
+                # Learn nonlinear features at full resolution before averaging;
+                # averaging raw RGB first would hide high-frequency noise.
+                layers.append(nn.AvgPool2d(2))
+        layers.extend((nn.Flatten(), nn.Linear(4*c*2*2, 4*c), nn.SiLU(),
+                       nn.Linear(4*c, 1)))
+        self.layers = nn.Sequential(*layers)
+        self.architecture = architecture
+        self.sampling_jitter = sampling_jitter
         self.step_size = float(step_size)
         self.noise_std = float(noise_std)
         self._sampling_lock = threading.RLock()
@@ -58,6 +72,9 @@ class EnergyModel(nn.Module):
             raise ValueError("Initial images must be finite.")
         parameters = list(self.parameters())
         device = parameters[0].device
+        # Keep perturbation draws identical in jitter/no-jitter comparisons.
+        jitter_generator = (torch.Generator(device="cpu").manual_seed(generator.initial_seed() + 999)
+                            if generator is not None and self.sampling_jitter else None)
         with self._sampling_lock, torch.inference_mode(False), torch.enable_grad():
             flags = [parameter.requires_grad for parameter in parameters]
             modes = [(module, module.training) for module in self.modules()]
@@ -70,7 +87,17 @@ class EnergyModel(nn.Module):
                         images = (images + self.noise_std * _noise(
                             images.shape, images.device, images.dtype, generator)).clamp_(-1, 1)
                     images.requires_grad_(True)
-                    energy = self(images)
+                    # Random offsets reduce phase-locked convolution gradients.
+                    # This is a stochastic estimate for a translation-averaged
+                    # energy, not exact sampling from the unshifted energy.
+                    # Circular boundaries are explicit (torch.roll), and the
+                    # returned image is never filtered or shifted after sampling.
+                    if self.sampling_jitter:
+                        offsets = torch.randint(-self.sampling_jitter, self.sampling_jitter + 1,
+                                                (2,), generator=jitter_generator).tolist()
+                        energy = self(torch.roll(images, tuple(offsets), dims=(-2, -1)))
+                    else:
+                        energy = self(images)
                     gradients, = torch.autograd.grad(energy.sum(), images)
                     if not torch.isfinite(energy).all() or not torch.isfinite(gradients).all():
                         raise FloatingPointError("Non-finite energy or Langevin gradient.")
@@ -83,7 +110,7 @@ class EnergyModel(nn.Module):
                 for module, training in modes:
                     module.training = training
 
-    def sample(self, num_samples=16, steps=256, seed=42):
+    def sample(self, num_samples=16, steps=512, seed=42):
         if isinstance(num_samples, bool) or not isinstance(num_samples, int) or not 1 <= num_samples <= 64:
             raise ValueError("num_samples must be an integer from 1 to 64.")
         if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**32 - 1:

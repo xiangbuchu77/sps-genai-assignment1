@@ -11,6 +11,8 @@ GitHub: https://github.com/xiangbuchu77/sps-genai-assignment1/tree/assignment4-a
 - [API](app/main.py) and [checkpoint-backed image service](app/advanced_generator.py)
 - [Diffusion run](models/diffusion_metrics.json), [energy run](models/energy_metrics.json), [Docker HTTP verification](models/advanced_api_verification.json)
 - Unfiltered samples: [diffusion](examples/cifar10_diffusion.png), [energy](examples/cifar10_energy.png)
+- [Energy artifact comparison](models/energy_optimization.json) and [original energy samples](examples/cifar10_energy_before.png)
+- [Before/after preview](examples/cifar10_energy_comparison.png) and [additional-seed sampling validation](models/energy_sampling_validation.json)
 
 ## Run the API with Docker
 
@@ -34,12 +36,12 @@ curl -X POST http://127.0.0.1:8764/generate-diffusion \
 
 curl -X POST http://127.0.0.1:8764/generate-energy \
   -H 'Content-Type: application/json' \
-  -d '{"num_samples":16,"steps":256,"seed":42}' --output energy.png
+  -d '{"num_samples":16,"steps":512,"seed":42}' --output energy.png
 ```
 
 Both responses are RGB PNG grids of 32 x 32 images. `num_samples` accepts
 integers 1-16; `seed` accepts integers 0-4294967295. Diffusion `steps` accepts
-1-100 (default 50); energy `steps` accepts 1-1000 (default 256). These are
+1-100 (default 50); energy `steps` accepts 1-1000 (default 512). These are
 unconditional models: no class label is requested or selected. More sampling
 steps do not guarantee higher semantic image quality.
 
@@ -74,13 +76,15 @@ no checkpoint selection on those images.
 
 ### Energy model
 
-- Four stride-2 convolutions with SiLU and a scalar energy head; lower energy represents a more plausible image.
+- Four stride-1 convolutions with SiLU, each followed by 2x2 average pooling, and a scalar energy head (77,793 parameters). The alternative `strided` architecture remains supported for the original checkpoint; lower energy represents a more plausible image.
 - Persistent replay capacity 8192; 5% uniform-noise restarts.
 - 60 Langevin steps per negative training chain: noise standard deviation 0.005, input-gradient clipping to [-0.03,0.03], step size 10, pixel clipping to [-1,1].
 - Contrastive loss: mean(E(real)) - mean(E(negative)), plus 0.1 times the sum of mean(E(real)^2) and mean(E(negative)^2).
 - Adam, learning rate 0.0001, betas (0,0.999), parameter gradient-norm clip 0.1.
 - Sampling freezes model parameters and restores flags/modes afterward. Autograd updates image inputs; no sigmoid is applied to energy scores.
-- The saved 64-image grid starts from uniform noise and uses 256 Langevin steps.
+- The optimized sampler starts from uniform noise and uses 512 Langevin steps. Each step evaluates energy at a circular spatial shift drawn independently from [-2,2] pixels per axis, then maps the gradient back to the original image coordinates. The offset RNG uses seed+999 and does not alter the noise RNG sequence.
+- Spatial jitter estimates gradients of translation-averaged energy. Together with clipping and finite-step dynamics, it is a sampling heuristic, not exact equilibrium sampling from the original unshifted energy. Circular boundaries are artificial; no output blur or other image filtering is applied.
+- The response headers record `X-Sampling-Jitter` and `X-Energy-Architecture`. Setting `sampling_jitter=0` on the Python model restores the original unshifted sampler.
 - [Per-epoch history](models/energy_training_history.json).
 
 ### Reproduce locally
@@ -93,6 +97,7 @@ retraining is optional when testing the API.
 uv sync --frozen
 uv run python train_diffusion.py --epochs 10 --device auto
 uv run python train_energy.py --epochs 10 --device auto
+uv run python tools/configure_energy_sampling.py --jitter 2 --steps 512
 uv run uvicorn app.main:app --host 127.0.0.1 --port 8764
 ```
 
@@ -101,13 +106,41 @@ checkpoint hashes and diagnostics. The fixed final epoch is submitted.
 `--max-batches` is for diagnostics and is not used for the submitted models.
 Retraining replaces weights/examples; rebuild Docker afterward. Energy
 `--resume` restores weights, optimizer and history but restarts RNG/replay,
-so it does not exactly replay an uninterrupted run.
+so it does not exactly replay an uninterrupted run. Reapply
+`tools/configure_energy_sampling.py` after any further training; jitter is an
+inference-only setting in this submitted run.
 
 All 64 displayed samples are included without filtering. These small educational
 models have limited sample quality. Diffusion images are blurry and suggest
-coarse forms. Energy samples show substantial noise and checkerboard artifacts;
+coarse forms. Revised energy samples have much weaker periodic checkerboard
+texture and high-frequency grain but remain blurry, with residual artifacts;
 CIFAR-10 objects are not reliably recognizable. Noise MSE, contrastive loss and
 energy separation do not establish semantic image quality or normalized likelihood. No FID, Inception Score or photorealism claim is made.
+
+The final comparison changes the architecture, trained weights, step count and
+jitter together; it does not isolate a single cause. It uses all 64 outputs at
+seed 1234, without selection, measured
+before grid padding or enlargement. Spatial jitter reduced periodic artifacts
+across three tested seeds; lower high-frequency power can also mean blur, so it
+does not establish better object recognition. The first 64 official test images
+were consulted as a texture reference during optimization. The archived original
+checkpoint and run record are in [models/energy_baseline](models/energy_baseline).
+The input-gradient mechanism motivating jitter is described by
+[Odena et al., Deconvolution and Checkerboard Artifacts](https://distill.pub/2016/deconv-checkerboard/).
+In the fixed-seed final comparison, high-frequency power changed from 0.3354 to
+0.0481 and period-2 axis power from 0.02133 to 0.002110. Low-frequency pairwise
+RMS distance changed from 0.3397 to 0.4577; it is a coarse variation diagnostic.
+The revised high-frequency fraction is below the real-reference fraction
+(0.07887), consistent with the remaining oversmoothing limitation.
+
+Recreate the before/after comparison after configuring the final checkpoint:
+
+```bash
+uv run python tools/compare_energy.py \
+  --before-checkpoint models/energy_baseline/cifar10_energy.pt \
+  --after-checkpoint models/cifar10_energy.pt \
+  --before-steps 256 --after-steps 512 --before-jitter 0 --after-jitter 2
+```
 
 ## Verification
 

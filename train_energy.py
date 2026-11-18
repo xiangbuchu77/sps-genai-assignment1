@@ -57,6 +57,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--output-dir", type=Path, default=Path("models"))
+    parser.add_argument("--example-dir", type=Path, default=Path("examples"))
+    parser.add_argument("--preview-dir", type=Path, default=Path("tmp/assignment4/energy_previews"))
+    parser.add_argument("--architecture", choices=["strided", "avgpool"], default="avgpool")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--steps", type=int, default=60)
@@ -77,15 +80,16 @@ def main():
         device_name = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     device = torch.device(device_name)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    previews = Path("tmp/assignment4/energy_previews")
+    previews = args.preview_dir
     previews.mkdir(parents=True, exist_ok=True)
-    examples = Path("examples")
-    examples.mkdir(exist_ok=True)
+    examples = args.example_dir
+    examples.mkdir(parents=True, exist_ok=True)
     dataset = CIFAR10(args.data_dir, train=True, download=True)
     images = torch.from_numpy(dataset.data).permute(0, 3, 1, 2).contiguous().float().div_(127.5).sub_(1)
     loader = DataLoader(TensorDataset(images), batch_size=args.batch_size, shuffle=True,
                         generator=torch.Generator().manual_seed(args.seed), num_workers=0)
-    model_config = {"base_channels": 16, "step_size": 10.0, "noise_std": 0.005}
+    model_config = {"base_channels": 16, "step_size": 10.0, "noise_std": 0.005,
+                    "architecture": args.architecture}
     model = EnergyModel(**model_config).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-4, betas=(0.0, 0.999))
     replay = ReplayBuffer(capacity=8192, restart_probability=0.05)
@@ -93,10 +97,17 @@ def main():
     checkpoint_path = args.output_dir / "cifar10_energy.pt"
     if args.resume:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
+        previous_config = {"architecture": "strided", **checkpoint["model_config"]}
+        # Inference-only jitter is reapplied after training, so it must not
+        # prevent resuming the same network and optimizer configuration.
+        previous_config.pop("sampling_jitter", None)
+        if previous_config != model_config:
+            raise ValueError("Resume architecture/configuration differs from the checkpoint.")
         model.load_state_dict(checkpoint["model_state_dict"])
         optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
         history = json.loads((args.output_dir / "energy_training_history.json").read_text())
-    training_config = {"batch_size": args.batch_size, "langevin_steps": args.steps,
+    training_config = {"architecture": args.architecture,
+                       "batch_size": args.batch_size, "langevin_steps": args.steps,
                        "step_size": 10.0, "noise_std": 0.005, "energy_regularization_alpha": 0.1,
                        "replay_capacity": 8192, "restart_probability": 0.05,
                        "optimizer": "Adam", "learning_rate": 1e-4, "betas": [0.0, 0.999],

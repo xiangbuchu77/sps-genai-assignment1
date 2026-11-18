@@ -1,0 +1,88 @@
+{
+  "dataset": "CIFAR-10",
+  "split": "official training split",
+  "available_train_count": 50000,
+  "train_count_per_epoch": 50000,
+  "epochs": 10,
+  "training_scope": "all official training images",
+  "total_optimizer_updates": 3910,
+  "device": "mps",
+  "python": "3.12.13",
+  "torch": "2.14.0",
+  "torchvision": "0.29.0",
+  "model_parameters": 77793,
+  "image_shape": [
+    3,
+    32,
+    32
+  ],
+  "training_config": {
+    "batch_size": 128,
+    "langevin_steps": 60,
+    "step_size": 10.0,
+    "noise_std": 0.005,
+    "energy_regularization_alpha": 0.1,
+    "replay_capacity": 8192,
+    "restart_probability": 0.05,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "betas": [
+      0.0,
+      0.999
+    ],
+    "gradient_norm_clip": 0.1,
+    "seed": 42,
+    "input_normalization": "uint8 / 127.5 - 1",
+    "max_batches": null
+  },
+  "elapsed_seconds": 735.8743210830726,
+  "final_epoch": {
+    "epoch": 10,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.00027899405107833445,
+    "contrastive_loss": 0.00021193470440804957,
+    "regularization_loss": 6.705934811383486e-05,
+    "real_energy": 0.0006956285259872675,
+    "negative_energy": 0.0004836938251554966,
+    "gradient_norm_before_clip": 0.2720067273521423,
+    "seconds": 41.844856624957174
+  },
+  "preview_seed": 1234,
+  "preview_count": 64,
+  "inference_langevin_steps": 256,
+  "diagnostic_test_count": 1000,
+  "diagnostic_mean_test_energy": -0.0026246828492730856,
+  "diagnostic_mean_uniform_noise_energy": 3.2308146953582764,
+  "diagnostic_note": "Energy comparison is a training diagnostic, not image quality or likelihood.",
+  "quality_note": "All generated samples shown without filtering; no FID, convergence or photorealism claim.",
+  "checkpoint_sha256": "35c0765560df75de3f936a2df32a72574997b995e8fca892725caea57b11f232",
+  "full_training": true,
+  "train_count": 50000,
+  "examples_processed": 500000,
+  "verification": {
+    "status": "passed",
+    "checks": {
+      "cpu_checkpoint_reload": true,
+      "finite_rgb32_samples": true,
+      "sample_range_valid": true,
+      "same_seed_reproducible": true,
+      "different_seed_changes_samples": true,
+      "weights_unchanged": true,
+      "evaluation_mode_preserved": true,
+      "parameter_gradients_absent": true,
+      "global_cpu_rng_unchanged": true
+    },
+    "sample_shape": [
+      4,
+      3,
+      32,
+      32
+    ],
+    "sample_min": -1.0,
+    "sample_max": 1.0,
+    "steps": 256
+  },
+  "sample_visual_review": "64 unfiltered samples show coarse color and light/dark forms, substantial noise and checkerboard artifacts; CIFAR-10 objects are not reliably recognizable.",
+  "sample_sha256": "7d14c0778bc38bb579f275d00e2872e83731728812c100229a10d40413104723"
+}

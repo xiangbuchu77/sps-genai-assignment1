@@ -102,8 +102,103 @@ def final_records():
     return diffusion, energy, api, theory, histories
 
 
+def final_sampling_jitter(energy, api):
+    generation = api["generations"]["energy"]
+    config = generation["checkpoint"]["model_config"]
+    value = energy.get("inference_sampling_jitter", config.get("sampling_jitter", 0))
+    require(type(value) is int and 0 <= value <= 4, "Invalid final energy sampling jitter")
+    header = generation.get("response_headers", {}).get("x-sampling-jitter")
+    if header is not None:
+        require(str(header) == str(value), "Docker sampling-jitter header and metrics disagree")
+    return value
+
+
+def optimization_record(energy, api):
+    """Optional, hash-bound before/after evidence; never infer missing results."""
+    if not (ROOT / "models/energy_optimization.json").is_file():
+        return None
+    record = read_json("models/energy_optimization.json")
+    require(record.get("status") == "passed", "Energy optimization diagnostics are incomplete")
+    sampling = record.get("sampling", {})
+    require(sampling.get("count") == 64 and sampling.get("seed") == 1234
+            and sampling.get("filtered") is False,
+            "Compare all 64 unfiltered EBM samples at seed 1234")
+    for phase in ("before", "after"):
+        require(isinstance(record.get(phase), dict), f"Missing {phase} comparison metadata")
+        phase_sampling = {**sampling, **record.get(phase, {}).get("sampling", {})}
+        phase_sampling.setdefault("sampling_jitter", 0)
+        require(phase_sampling.get("count") == 64 and phase_sampling.get("seed") == 1234
+                and phase_sampling.get("filtered") is False,
+                "Each comparison grid must contain the same 64 unfiltered seed-1234 outputs")
+        require(phase_sampling.get("steps") in {256, 512},
+                "Record the actual 256- or 512-step EBM comparison settings")
+        require(type(phase_sampling["sampling_jitter"]) is int
+                and 0 <= phase_sampling["sampling_jitter"] <= 4,
+                "Record spatial sampling jitter as an integer from zero to four")
+        record[phase]["resolved_sampling"] = phase_sampling
+    before_sampling = record["before"]["resolved_sampling"]
+    after_sampling = record["after"]["resolved_sampling"]
+    require(energy.get("preview_count") == after_sampling["count"]
+            and energy.get("preview_seed") == after_sampling["seed"]
+            and energy.get("inference_langevin_steps") == after_sampling["steps"],
+            "The final EBM figure does not use the recorded comparison configuration")
+    paths = {
+        "before": ("models/energy_baseline/cifar10_energy.pt",
+                   "examples/cifar10_energy_before.png"),
+        "after": ("models/cifar10_energy.pt", "examples/cifar10_energy.png"),
+    }
+    for phase, (checkpoint_path, grid_path) in paths.items():
+        values = record.get(phase, {})
+        for key, path in (("checkpoint_sha256", checkpoint_path), ("grid_sha256", grid_path)):
+            require((ROOT / path).is_file(), f"Missing {phase} optimization evidence: {path}")
+            actual = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+            require(actual == values.get(key), f"Stale {phase} optimization {key}")
+    baseline = read_json("models/energy_baseline/energy_metrics.json")
+    require(baseline.get("full_training") is True and baseline.get("epochs") == 10
+            and baseline.get("train_count_per_epoch") == 50000,
+            "The comparison baseline must also be a complete 10-epoch run")
+    require(baseline.get("preview_count") == before_sampling["count"]
+            and baseline.get("preview_seed") == before_sampling["seed"]
+            and baseline.get("inference_langevin_steps") == before_sampling["steps"]
+            and baseline.get("inference_sampling_jitter", 0) == before_sampling["sampling_jitter"],
+            "The original EBM figure does not use the comparison sampling configuration")
+    require(baseline.get("checkpoint_sha256") == record["before"]["checkpoint_sha256"],
+            "The original EBM checkpoint and its archived training record disagree")
+    after_hash = record["after"]["checkpoint_sha256"]
+    require(after_hash == energy["checkpoint_sha256"]
+            == api["generations"]["energy"]["checkpoint"]["sha256"],
+            "The optimized EBM is not the final Docker-verified checkpoint")
+    final_config = api["generations"]["energy"]["checkpoint"]["model_config"]
+    final_jitter = final_sampling_jitter(energy, api)
+    require(final_jitter == after_sampling["sampling_jitter"],
+            "The final EBM jitter setting disagrees with the comparison record")
+    record["before"]["resolved_architecture"] = baseline["training_config"].get("architecture", "strided")
+    record["after"]["resolved_architecture"] = final_config.get("architecture", "strided")
+    for phase in ("before", "after"):
+        if "architecture" in record[phase]:
+            require(record[phase]["architecture"] == record[phase]["resolved_architecture"],
+                    f"The {phase} comparison architecture is mislabeled")
+    reference = record.get("reference", record.get("real_reference", {}))
+    require(reference.get("dataset") == "CIFAR-10" and reference.get("count", 0) > 0
+            and isinstance(reference.get("split"), str), "Missing real CIFAR-10 reference details")
+    record["reference"] = reference
+    rows = record.get("metric_rows", [])
+    require(2 <= len(rows) <= 5, "Use two to five clearly defined optimization metrics")
+    for row in rows:
+        require(isinstance(row.get("name"), str) and isinstance(row.get("definition"), str),
+                "Each optimization metric needs a name and definition")
+        require(all(isinstance(row.get(key), (int, float)) and math.isfinite(row[key])
+                    for key in ("before", "after", "real_reference")),
+                "Optimization metrics must contain finite observed values")
+    require(all(isinstance(record.get(key), str) and record[key].strip()
+                for key in ("observed_changes", "remaining_limitations")),
+            "Optimization evidence must include actual observations and remaining limitations")
+    return record
+
+
 def build():
     diffusion, energy, api, theory, histories = final_records()
+    optimization = optimization_record(energy, api)
     for name, filename, fallback in (("DV", "DejaVuSans.ttf", "Helvetica"),
                                      ("DV-Bold", "DejaVuSans-Bold.ttf", "Helvetica-Bold")):
         if (FONT_DIR / filename).is_file():
@@ -162,6 +257,9 @@ def build():
     dh, eh = histories["diffusion"], histories["energy"]
     de = diffusion["evaluation"]
     ef = energy["final_epoch"]
+    energy_architecture = et.get("architecture", api["generations"]["energy"]["checkpoint"]["model_config"].get("architecture", "strided"))
+    require(energy_architecture in {"strided", "avgpool"}, "Unknown EBM architecture")
+    inference_jitter = final_sampling_jitter(energy, api)
     dcount = sum(row["examples"] for row in dh)
     ecount = sum(row["examples"] for row in eh)
 
@@ -192,7 +290,14 @@ def build():
          f"network and {de['trained_ema_noise_mse']:.6f} for the final EMA checkpoint. This is a "
          "denoising diagnostic, not a generative image-quality score; the test probe did not select a checkpoint.")
     sub("Energy-model configuration and diagnostic")
-    para(f"The convolutional energy network returns one scalar per image; lower energy represents greater "
+    architecture_description = (
+        "The revised avgpool architecture uses four stride-1 convolutions, each followed by "
+        "2 x 2 average pooling, to target periodic input-gradient artifacts. "
+        if energy_architecture == "avgpool" else
+        "The strided architecture uses four learned stride-2 convolutions. "
+    )
+    para(architecture_description +
+         f"The energy network returns one scalar per image; lower energy represents greater "
          f"model preference. Adam uses learning rate {et['learning_rate']:g}, betas {tuple(et['betas'])}, "
          f"and gradient-norm clipping {et['gradient_norm_clip']}. Each update uses {et['langevin_steps']} "
          f"Langevin steps, step size {et['step_size']:g}, noise standard deviation {et['noise_std']:g}, "
@@ -219,12 +324,18 @@ def build():
          f"seed {energy['preview_seed']}, {energy['inference_langevin_steps']} Langevin steps. The grids "
          "show every generated sample without filtering or selection. They are examples of the models' "
          "outputs; no FID, Inception Score, convergence, or semantic quality claim is made.")
-    para("Diffusion samples are blurry and only suggest coarse forms. Energy samples have substantial "
-         "noise and checkerboard artifacts; CIFAR-10 objects are not reliably recognizable.")
+    final_energy_review = energy.get("sample_visual_review") or (
+        optimization["remaining_limitations"] if optimization else
+        "Samples have substantial noise and checkerboard artifacts; CIFAR-10 objects are not reliably recognizable."
+    )
+    para("Diffusion samples are blurry and only suggest coarse forms. Energy model: " + final_energy_review)
+    if optimization:
+        para("The final page records the original and selected energy-model sampling settings "
+             "and compares their descriptive texture diagnostics.")
     sub("FastAPI and Docker")
     para("POST /generate-diffusion and POST /generate-energy return RGB PNG grids from the trained "
          "checkpoints. Both accept strict integers: num_samples 1-16 and seed 0-4294967295. "
-         "Diffusion accepts steps 1-100 (default 50); energy accepts steps 1-1000 (default 256). "
+         "Diffusion accepts steps 1-100 (default 50); energy accepts steps 1-1000 (default 512). "
          "Seeds use request-local random generators. "
          "The energy sampler differentiates energy with respect to image pixels while freezing model weights.")
     pre("docker build -t sps-genai-assignment4 .\n"
@@ -234,7 +345,7 @@ def build():
         '  -d \'{"num_samples":16,"seed":42,"steps":50}\' -o diffusion.png\n\n'
         "curl -X POST http://127.0.0.1:8764/generate-energy \\\n"
         '  -H "Content-Type: application/json" \\\n'
-        '  -d \'{"num_samples":16,"seed":42,"steps":256}\' -o energy.png')
+        '  -d \'{"num_samples":16,"seed":42,"steps":512}\' -o energy.png')
     para(f"Actual Docker verification passed {len(api['http_checks'])} HTTP checks in a healthy container "
          "without host mounts. Both embedded checkpoint hashes matched the packaged weights; each "
          "checkpoint reports epoch 10 and 50,000 training images. Repeated requests with the same seed "
@@ -450,6 +561,53 @@ def build():
          "Training histories retain every full epoch. Generated-image grids preserve all 64 "
          "fixed-seed examples; API response grids and request payloads provide additional "
          "inference evidence.")
+
+    if optimization:
+        page()
+        h("Energy-model artifact comparison")
+        comparison_images = [
+            Image(str(ROOT / "examples/cifar10_energy_before.png"), width=210, height=210),
+            Image(str(ROOT / "examples/cifar10_energy.png"), width=210, height=210),
+        ]
+        images_table = Table([comparison_images], colWidths=[258, 258])
+        images_table.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER"),
+                                         ("VALIGN", (0, 0), (-1, -1), "TOP")]))
+        story.append(images_table)
+        before = optimization["before"]
+        after = optimization["after"]
+        bs, ats = before["resolved_sampling"], after["resolved_sampling"]
+        para(f"Left: baseline {before['resolved_architecture']} model, {bs['steps']} steps, "
+             f"jitter {bs['sampling_jitter']}. Right: selected {after['resolved_architecture']} model, "
+             f"{ats['steps']} steps, jitter {ats['sampling_jitter']}. Each grid contains all 64 outputs "
+             "at seed 1234, without filtering or smoothing. The model weights follow 10 full training epochs.")
+        if optimization.get("method_description"):
+            para(optimization["method_description"])
+        metric_table = [["Texture diagnostic", "Original", "Revised", "Real CIFAR-10"]]
+        metric_table.extend([[row["name"], f"{row['before']:.4g}", f"{row['after']:.4g}",
+                              f"{row['real_reference']:.4g}"] for row in optimization["metric_rows"]])
+        table(metric_table, [225, 97, 97, 97])
+        para("Definitions: " + "; ".join(f"{row['name']}: {row['definition']}"
+                                         for row in optimization["metric_rows"]) + ".")
+        reference = optimization["reference"]
+        para(f"Metrics use individual raw 32 x 32 RGB tensors before grid padding or resizing. "
+             f"The real reference is {reference['count']} {reference['split']} images. "
+             "It informed comparison and is not an untouched final test.")
+        para(optimization["remaining_limitations"])
+        changes = sum((bs["steps"] != ats["steps"],
+                       bs["sampling_jitter"] != ats["sampling_jitter"],
+                       before["resolved_architecture"] != after["resolved_architecture"]))
+        if changes > 1:
+            para("More than one setting changed, so this comparison does not isolate a single cause.")
+        if inference_jitter:
+            para(f"Spatial jitter applies circular shifts of up to {inference_jitter} pixels per axis "
+                 "during energy-gradient updates, without smoothing completed images. It approximates "
+                 "a translation-averaged energy and introduces wrap boundaries; it is not exact "
+                 "sampling from the original unshifted energy.")
+        para('The changes target a possible source of periodic pixel gradients '
+             '(<link href="https://distill.pub/2016/deconv-checkerboard/" color="#000000">'
+             'Odena et al., 2016</link>). Average pooling does not guarantee alias-free sampling '
+             '(<link href="https://proceedings.mlr.press/v97/zhang19a.html" color="#000000">'
+             'Zhang, 2019</link>).', raw=True)
 
     def footer(canvas, doc):
         canvas.setFillColor(colors.black)

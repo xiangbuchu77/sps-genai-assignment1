@@ -87,6 +87,12 @@ def test_rgb_endpoint_grid_and_metadata(endpoint_client, model_type, count):
         "x-sampling-steps": "4", "x-image-size": "32x32",
     }.items():
         assert response.headers[name] == expected
+    if model_type == "energy":
+        assert response.headers["x-sampling-jitter"] == "0"
+        assert response.headers["x-energy-architecture"] == "strided"
+    else:
+        assert "x-sampling-jitter" not in response.headers
+        assert "x-energy-architecture" not in response.headers
     columns = math.ceil(math.sqrt(count))
     rows = math.ceil(count / columns)
     dimensions = (32, 32) if count == 1 else (columns * 34 + 2, rows * 34 + 2)
@@ -96,7 +102,7 @@ def test_rgb_endpoint_grid_and_metadata(endpoint_client, model_type, count):
     assert duplicate.content == response.content
 
 
-@pytest.mark.parametrize("model_type,default_steps", [("diffusion", "50"), ("energy", "256")])
+@pytest.mark.parametrize("model_type,default_steps", [("diffusion", "50"), ("energy", "512")])
 def test_defaults(endpoint_client, model_type, default_steps):
     response = endpoint_client.post(f"/generate-{model_type}", json={})
     assert response.status_code == 200
@@ -172,6 +178,45 @@ def test_api_checkpoint_schedule_covers_advertised_step_limit(tmp_path, timestep
         service = advanced.AdvancedGenerator("diffusion", path)
         assert service.model.timesteps == advanced.MAX_DIFFUSION_STEPS
     assert torch.equal(before_rng, torch.random.get_rng_state())
+
+
+@pytest.mark.parametrize("architecture,sampling_jitter", [
+    ("strided", 0), ("avgpool", 0), ("avgpool", 2),
+])
+def test_real_energy_checkpoint_architecture_loads_and_serves_png(tmp_path, architecture, sampling_jitter):
+    from app.energy import EnergyModel
+
+    # A legacy checkpoint has no architecture field and must retain strided
+    # behavior. New checkpoints explicitly select the avgpool architecture.
+    config = {"base_channels": 4}
+    if architecture == "avgpool":
+        config["architecture"] = architecture
+    if sampling_jitter:
+        config["sampling_jitter"] = sampling_jitter
+    model = EnergyModel(**config)
+    path = tmp_path / f"energy_{architecture}.pt"
+    torch.save({
+        "model_type": "energy", "model_config": config,
+        "model_state_dict": model.state_dict(), "epoch": 1,
+        "dataset": "CIFAR-10", "train_count": 128, "training_config": {},
+    }, path)
+    service = advanced.AdvancedGenerator("energy", path)
+    assert service.model.architecture == architecture
+    assert service.model.sampling_jitter == sampling_jitter
+    assert all(torch.equal(value, service.model.state_dict()[key])
+               for key, value in model.state_dict().items())
+    app.state.energy_generator = service
+    connection = TestClient(app)
+    payload = {"num_samples": 4, "steps": 3, "seed": 67}
+    response = connection.post("/generate-energy", json=payload)
+    assert response.status_code == 200 and response.headers["content-type"] == "image/png"
+    assert response.headers["x-model-type"] == "energy"
+    assert response.headers["x-sampling-steps"] == "3"
+    assert response.headers["x-energy-architecture"] == architecture
+    assert response.headers["x-sampling-jitter"] == str(sampling_jitter)
+    with Image.open(BytesIO(response.content)) as image:
+        assert image.mode == "RGB" and image.size == (70, 70)
+    assert response.content == connection.post("/generate-energy", json=payload).content
 
 
 def test_previous_basic_routes(endpoint_client):

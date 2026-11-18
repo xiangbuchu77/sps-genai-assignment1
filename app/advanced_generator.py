@@ -14,7 +14,7 @@ MAX_SAMPLES = 16
 MAX_DIFFUSION_STEPS = 100
 MAX_ENERGY_STEPS = 1000
 MAX_STEPS_BY_MODEL = {"diffusion": MAX_DIFFUSION_STEPS, "energy": MAX_ENERGY_STEPS}
-DEFAULT_STEPS_BY_MODEL = {"diffusion": 50, "energy": 256}
+DEFAULT_STEPS_BY_MODEL = {"diffusion": 50, "energy": 512}
 MAX_SEED = 2**32 - 1
 
 
@@ -109,7 +109,7 @@ class AdvancedGenerator:
         return stream.getvalue()
 
     def headers(self, num_samples, steps, seed):
-        return {
+        headers = {
             "X-Model-Type": self.model_type,
             "X-Dataset": self.dataset,
             "X-Model-Epoch": str(self.epoch),
@@ -119,3 +119,7 @@ class AdvancedGenerator:
             "X-Sampling-Steps": str(steps),
             "X-Image-Size": "32x32",
         }
+        if self.model_type == "energy":
+            headers["X-Sampling-Jitter"] = str(getattr(self.model, "sampling_jitter", 0))
+            headers["X-Energy-Architecture"] = str(getattr(self.model, "architecture", "strided"))
+        return headers

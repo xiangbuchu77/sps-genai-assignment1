@@ -97,7 +97,7 @@ print(json.dumps(result))
     generations = {}
     for model_type in ("diffusion", "energy"):
         path = f"/generate-{model_type}"
-        payload = {"num_samples": 16, "seed": 42, "steps": 50 if model_type == "diffusion" else 256}
+        payload = {"num_samples": 16, "seed": 42, "steps": 50 if model_type == "diffusion" else 512}
         png, headers = request("POST", path, payload)
         assert headers["content-type"] == "image/png"
         metadata = checkpoints[model_type]
@@ -107,6 +107,10 @@ print(json.dumps(result))
             "x-sampling-steps": str(payload["steps"]), "x-image-size": "32x32",
         }.items():
             assert headers[name] == expected, (name, headers.get(name), expected)
+        if model_type == "energy":
+            config = metadata["model_config"]
+            assert headers["x-sampling-jitter"] == str(config.get("sampling_jitter", 0))
+            assert headers["x-energy-architecture"] == config.get("architecture", "strided")
         with Image.open(BytesIO(png)) as image:
             assert image.mode == "RGB" and image.size == (138, 138)
         duplicate, _ = request("POST", path, payload)

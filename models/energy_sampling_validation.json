@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "checkpoint": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool/cifar10_energy.pt",
+  "checkpoint_sha256": "3704b47393521a6b6717d6c0a6455f66f2cdadbb82997b65199cbe580c354035",
+  "state_dict_digest": "ed416514d31eed2fbd9422fe8f2bec340c4a5f0260aeb07f9ee2a66a85709ffc",
+  "epoch": 10,
+  "train_count": 50000,
+  "model_config": {
+    "base_channels": 16,
+    "step_size": 10.0,
+    "noise_std": 0.005,
+    "architecture": "avgpool"
+  },
+  "device": "cpu",
+  "threads": 2,
+  "sampler": "app.energy.EnergyModel.sample",
+  "rows": [
+    {
+      "seed": 42,
+      "steps": 512,
+      "sampling_jitter": 0,
+      "count": 64,
+      "filtered": false,
+      "seconds": 8.207052334211767,
+      "grid": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed42_steps512_jitter0.png",
+      "tensor": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed42_steps512_jitter0.pt",
+      "high_frequency_power_ratio": 0.06940308958292007,
+      "period2_axis_power_ratio": 0.003743858775123954,
+      "period4_axis_power_ratio": 0.01657799258828163,
+      "period8_axis_power_ratio": 0.06023474037647247,
+      "grid_axis_excess_ratio": 0.0002471785743226643,
+      "low_frequency_pairwise_rms": 0.44681331515312195,
+      "mean_within_image_std": 0.46479126811027527,
+      "saturation_fraction": 0.02731831930577755,
+      "total_variation": 0.3155170679092407
+    },
+    {
+      "seed": 42,
+      "steps": 512,
+      "sampling_jitter": 2,
+      "count": 64,
+      "filtered": false,
+      "seconds": 9.134898582939059,
+      "grid": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed42_steps512_jitter2.png",
+      "tensor": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed42_steps512_jitter2.pt",
+      "high_frequency_power_ratio": 0.046920932829380035,
+      "period2_axis_power_ratio": 0.00220946385525167,
+      "period4_axis_power_ratio": 0.012823451310396194,
+      "period8_axis_power_ratio": 0.05238625034689903,
+      "grid_axis_excess_ratio": 0.00015416301746322986,
+      "low_frequency_pairwise_rms": 0.45103171467781067,
+      "mean_within_image_std": 0.455657422542572,
+      "saturation_fraction": 0.02618916891515255,
+      "total_variation": 0.3024756908416748
+    },
+    {
+      "seed": 4321,
+      "steps": 512,
+      "sampling_jitter": 0,
+      "count": 64,
+      "filtered": false,
+      "seconds": 8.193250082898885,
+      "grid": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed4321_steps512_jitter0.png",
+      "tensor": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed4321_steps512_jitter0.pt",
+      "high_frequency_power_ratio": 0.06918817013502121,
+      "period2_axis_power_ratio": 0.0036765350960195065,
+      "period4_axis_power_ratio": 0.015926949679851532,
+      "period8_axis_power_ratio": 0.06139448657631874,
+      "grid_axis_excess_ratio": 0.00018140222198773694,
+      "low_frequency_pairwise_rms": 0.44554948806762695,
+      "mean_within_image_std": 0.4634742736816406,
+      "saturation_fraction": 0.0276641845703125,
+      "total_variation": 0.312386155128479
+    },
+    {
+      "seed": 4321,
+      "steps": 512,
+      "sampling_jitter": 2,
+      "count": 64,
+      "filtered": false,
+      "seconds": 7.959134082775563,
+      "grid": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed4321_steps512_jitter2.png",
+      "tensor": "/Users/gordon/Documents/ChatGPT/5560 generative ai/output/Assignment4/ebm_optimization/avgpool_final_seed4321_steps512_jitter2.pt",
+      "high_frequency_power_ratio": 0.046740103513002396,
+      "period2_axis_power_ratio": 0.0022497361060231924,
+      "period4_axis_power_ratio": 0.012381748296320438,
+      "period8_axis_power_ratio": 0.05224607512354851,
+      "grid_axis_excess_ratio": 0.0002117800151575026,
+      "low_frequency_pairwise_rms": 0.4470679759979248,
+      "mean_within_image_std": 0.4558112919330597,
+      "saturation_fraction": 0.02549234963953495,
+      "total_variation": 0.2992698550224304
+    }
+  ],
+  "checks": {
+    "checkpoint_unchanged": true,
+    "state_dict_unchanged": true,
+    "global_cpu_rng_preserved": true,
+    "evaluation_mode_preserved": true,
+    "parameter_gradients_absent": true
+  },
+  "interpretation": "Raw RGB32 artifact and sample-variation diagnostics only. All64 outputs per condition are saved without filtering. Jitter changes the objective toward circular translation-averaged energy; this is not exact sampling from the original unshifted energy and does not establish semantic fidelity or absence of mode collapse.",
+  "visual_review": "All64 images in each of the four conditions were inspected. Jitter2 reduces fine periodic texture without making the batch uniform. Images remain blurry coarse color forms, with a recurring light upper region and brown/dark lower region; objects are not reliably recognizable, and class coverage or distribution-level mode collapse cannot be established.",
+  "paired_summary": [
+    {
+      "seed": 42,
+      "high_frequency_relative_change": -0.3239359643590397,
+      "period2_relative_change": -0.40984316237235263,
+      "low_frequency_variation_relative_change": 0.009441078369034406
+    },
+    {
+      "seed": 4321,
+      "high_frequency_relative_change": -0.32444949155630587,
+      "period2_relative_change": -0.3880825159376484,
+      "low_frequency_variation_relative_change": 0.0034081240602106266
+    }
+  ],
+  "final_checkpoint_sha256": "7417ec0b77dd034d53e99bb8552f0d9242334ac900a1cec9ebd7d839342eca20",
+  "trained_state_identical_to_final_checkpoint": true,
+  "note_final_checkpoint": "Inference configuration was added after training; trained state tensors are identical to the independently sampled checkpoint."
+}

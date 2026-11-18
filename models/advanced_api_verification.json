@@ -1,9 +1,9 @@
 {
   "status": "passed",
-  "verified_at_utc": "2026-11-18T01:44:15.372753+00:00",
+  "verified_at_utc": "2026-11-18T02:07:44.570460+00:00",
   "container": "sps-genai-assignment4-verify",
   "base_url": "http://127.0.0.1:8764",
-  "image_id": "sha256:8b982ecfe330102c92e1a4e3312fa75042c1404f64610cab3235672ad85ea5ec",
+  "image_id": "sha256:78bc65f9710f32a23709073b17e4c5e939065aa60e687532c071c80ec7bf53e7",
   "health": "healthy",
   "host_mounts": [],
   "http_checks": [
@@ -13,7 +13,7 @@
       "payload": null,
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0219
+      "seconds": 0.0205
     },
     {
       "method": "GET",
@@ -21,7 +21,7 @@
       "payload": null,
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0017
+      "seconds": 0.002
     },
     {
       "method": "GET",
@@ -29,7 +29,7 @@
       "payload": null,
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0237
+      "seconds": 0.0107
     },
     {
       "method": "POST",
@@ -40,7 +40,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0024
+      "seconds": 0.0018
     },
     {
       "method": "POST",
@@ -50,7 +50,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0054
+      "seconds": 0.0022
     },
     {
       "method": "POST",
@@ -61,7 +61,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0453
+      "seconds": 0.0381
     },
     {
       "method": "POST",
@@ -79,7 +79,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 1.6399
+      "seconds": 1.6654
     },
     {
       "method": "POST",
@@ -91,7 +91,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 1.5915
+      "seconds": 1.6055
     },
     {
       "method": "POST",
@@ -103,7 +103,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0074
+      "seconds": 0.0081
     },
     {
       "method": "POST",
@@ -113,7 +113,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0015
+      "seconds": 0.0014
     },
     {
       "method": "POST",
@@ -123,7 +123,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.001
+      "seconds": 0.0021
     },
     {
       "method": "POST",
@@ -133,7 +133,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0024
+      "seconds": 0.0008
     },
     {
       "method": "POST",
@@ -143,7 +143,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0032
+      "seconds": 0.0008
     },
     {
       "method": "POST",
@@ -163,7 +163,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0019
+      "seconds": 0.0016
     },
     {
       "method": "POST",
@@ -183,7 +183,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.001
+      "seconds": 0.0009
     },
     {
       "method": "POST",
@@ -203,7 +203,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0011
+      "seconds": 0.0008
     },
     {
       "method": "POST",
@@ -223,7 +223,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.001
+      "seconds": 0.0009
     },
     {
       "method": "POST",
@@ -233,7 +233,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0011
+      "seconds": 0.0008
     },
     {
       "method": "POST",
@@ -243,7 +243,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0008
+      "seconds": 0.0007
     },
     {
       "method": "POST",
@@ -251,11 +251,11 @@
       "payload": {
         "num_samples": 16,
         "seed": 42,
-        "steps": 256
+        "steps": 512
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.4953
+      "seconds": 1.935
     },
     {
       "method": "POST",
@@ -263,11 +263,11 @@
       "payload": {
         "num_samples": 16,
         "seed": 42,
-        "steps": 256
+        "steps": 512
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.4896
+      "seconds": 1.9068
     },
     {
       "method": "POST",
@@ -279,7 +279,7 @@
       },
       "expected_status": 200,
       "actual_status": 200,
-      "seconds": 0.0023
+      "seconds": 0.0027
     },
     {
       "method": "POST",
@@ -299,7 +299,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0009
+      "seconds": 0.002
     },
     {
       "method": "POST",
@@ -309,7 +309,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0008
+      "seconds": 0.0009
     },
     {
       "method": "POST",
@@ -319,7 +319,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0009
+      "seconds": 0.0008
     },
     {
       "method": "POST",
@@ -339,7 +339,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0008
+      "seconds": 0.0009
     },
     {
       "method": "POST",
@@ -349,7 +349,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0009
+      "seconds": 0.0011
     },
     {
       "method": "POST",
@@ -359,7 +359,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0009
+      "seconds": 0.0014
     },
     {
       "method": "POST",
@@ -379,7 +379,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0008
+      "seconds": 0.0021
     },
     {
       "method": "POST",
@@ -389,7 +389,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0011
+      "seconds": 0.0009
     },
     {
       "method": "POST",
@@ -399,7 +399,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0008
+      "seconds": 0.001
     },
     {
       "method": "POST",
@@ -409,7 +409,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0016
+      "seconds": 0.0012
     },
     {
       "method": "POST",
@@ -419,7 +419,7 @@
       },
       "expected_status": 422,
       "actual_status": 422,
-      "seconds": 0.0007
+      "seconds": 0.0008
     }
   ],
   "generations": {
@@ -478,14 +478,14 @@
       "request": {
         "num_samples": 16,
         "seed": 42,
-        "steps": 256
+        "steps": 512
       },
       "png_size": [
         138,
         138
       ],
       "png_mode": "RGB",
-      "png_sha256": "9fd7beb8f6ff304bca502495614234d1653b171bba0cdc72d1626db0f03ee57d",
+      "png_sha256": "1068b8146edcf161088097f8f3153888bac3f7df1b5efc2133cfbe2fb630a459",
       "same_seed_reproducible_within_container": true,
       "response_headers": {
         "x-model-type": "energy",
@@ -494,12 +494,14 @@
         "x-train-count": "50000",
         "x-num-samples": "16",
         "x-seed": "42",
-        "x-sampling-steps": "256",
-        "x-image-size": "32x32"
+        "x-sampling-steps": "512",
+        "x-image-size": "32x32",
+        "x-sampling-jitter": "2",
+        "x-energy-architecture": "avgpool"
       },
       "checkpoint_matches_local_sha256": true,
       "checkpoint": {
-        "sha256": "35c0765560df75de3f936a2df32a72574997b995e8fca892725caea57b11f232",
+        "sha256": "7417ec0b77dd034d53e99bb8552f0d9242334ac900a1cec9ebd7d839342eca20",
         "model_type": "energy",
         "dataset": "CIFAR-10",
         "epoch": 10,
@@ -507,9 +509,12 @@
         "model_config": {
           "base_channels": 16,
           "step_size": 10.0,
-          "noise_std": 0.005
+          "noise_std": 0.005,
+          "architecture": "avgpool",
+          "sampling_jitter": 2
         },
         "training_config": {
+          "architecture": "avgpool",
           "batch_size": 128,
           "langevin_steps": 60,
           "step_size": 10.0,
