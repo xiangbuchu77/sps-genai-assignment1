@@ -1,0 +1,122 @@
+[
+  {
+    "epoch": 1,
+    "examples": 50000,
+    "updates": 391,
+    "loss": -0.005569139485359192,
+    "contrastive_loss": -0.0075452762836217884,
+    "regularization_loss": 0.0019761367670446633,
+    "real_energy": -0.005944194084405899,
+    "negative_energy": 0.0016010822375118732,
+    "gradient_norm_before_clip": 0.2852203000831604,
+    "seconds": 79.78703329199925
+  },
+  {
+    "epoch": 2,
+    "examples": 50000,
+    "updates": 391,
+    "loss": -0.00021510991118848323,
+    "contrastive_loss": -0.0005882948976010084,
+    "regularization_loss": 0.0003731849927641451,
+    "real_energy": -0.002239017449244857,
+    "negative_energy": -0.0016507225488871335,
+    "gradient_norm_before_clip": 0.2586124558210373,
+    "seconds": 97.7548518748954
+  },
+  {
+    "epoch": 3,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.0006883093104138971,
+    "contrastive_loss": 0.0004079827093333006,
+    "regularization_loss": 0.00028032661709468813,
+    "real_energy": -0.0008420890703052282,
+    "negative_energy": -0.001250071776807308,
+    "gradient_norm_before_clip": 0.23434971769332885,
+    "seconds": 106.3490707911551
+  },
+  {
+    "epoch": 4,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.0001571413546614349,
+    "contrastive_loss": 2.9473176188766956e-05,
+    "regularization_loss": 0.00012766818199073896,
+    "real_energy": 0.001020715774819255,
+    "negative_energy": 0.0009912426027655602,
+    "gradient_norm_before_clip": 0.2117251844882965,
+    "seconds": 110.1448335419409
+  },
+  {
+    "epoch": 5,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 7.478060684166848e-05,
+    "contrastive_loss": -7.584842517971992e-06,
+    "regularization_loss": 8.236545033520088e-05,
+    "real_energy": 0.0009572195034474135,
+    "negative_energy": 0.0009648043459281325,
+    "gradient_norm_before_clip": 0.2112447254371643,
+    "seconds": 95.76059016725048
+  },
+  {
+    "epoch": 6,
+    "examples": 50000,
+    "updates": 391,
+    "loss": -0.00028166787110269067,
+    "contrastive_loss": -0.00036672737069427965,
+    "regularization_loss": 8.505950634367764e-05,
+    "real_energy": 0.0009549547084793449,
+    "negative_energy": 0.0013216820768266917,
+    "gradient_norm_before_clip": 0.21753263499736786,
+    "seconds": 71.28579504135996
+  },
+  {
+    "epoch": 7,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.00018869378348812462,
+    "contrastive_loss": 0.00011536994151771069,
+    "regularization_loss": 7.332383894128725e-05,
+    "real_energy": 0.0007081278113648295,
+    "negative_energy": 0.0005927578685060144,
+    "gradient_norm_before_clip": 0.22957468088626862,
+    "seconds": 42.01860175002366
+  },
+  {
+    "epoch": 8,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.0003966021617129445,
+    "contrastive_loss": 0.0003245110823959112,
+    "regularization_loss": 7.20910768629983e-05,
+    "real_energy": 0.00047622647657990456,
+    "negative_energy": 0.00015171539429575205,
+    "gradient_norm_before_clip": 0.25543837046146395,
+    "seconds": 42.12215279089287
+  },
+  {
+    "epoch": 9,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 9.975040717981756e-05,
+    "contrastive_loss": 3.732467293739319e-05,
+    "regularization_loss": 6.242573681869544e-05,
+    "real_energy": 0.00040596946194767955,
+    "negative_energy": 0.0003686447924375534,
+    "gradient_norm_before_clip": 0.2520954943037033,
+    "seconds": 41.89112070808187
+  },
+  {
+    "epoch": 10,
+    "examples": 50000,
+    "updates": 391,
+    "loss": 0.00027899405107833445,
+    "contrastive_loss": 0.00021193470440804957,
+    "regularization_loss": 6.705934811383486e-05,
+    "real_energy": 0.0006956285259872675,
+    "negative_energy": 0.0004836938251554966,
+    "gradient_norm_before_clip": 0.2720067273521423,
+    "seconds": 41.844856624957174
+  }
+]

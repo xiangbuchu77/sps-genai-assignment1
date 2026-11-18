@@ -1,0 +1,72 @@
+[
+  {
+    "epoch": 1,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.26994249659776687,
+    "seconds": 54.749587167054415
+  },
+  {
+    "epoch": 2,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.09601760226011276,
+    "seconds": 52.19499229127541
+  },
+  {
+    "epoch": 3,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.0831452789068222,
+    "seconds": 52.056432500015944
+  },
+  {
+    "epoch": 4,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.07791336323261261,
+    "seconds": 54.082103415858
+  },
+  {
+    "epoch": 5,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.07443935426473618,
+    "seconds": 53.739964083302766
+  },
+  {
+    "epoch": 6,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.07231873711943626,
+    "seconds": 54.29175754217431
+  },
+  {
+    "epoch": 7,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.07036176267147064,
+    "seconds": 53.14406408369541
+  },
+  {
+    "epoch": 8,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.07034704020500183,
+    "seconds": 52.853096375241876
+  },
+  {
+    "epoch": 9,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.06841781090974808,
+    "seconds": 51.54196370812133
+  },
+  {
+    "epoch": 10,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.06772839592456818,
+    "seconds": 51.93571291631088
+  }
+]

@@ -7,3 +7,5 @@
 !models/
 !models/cifar10_cnn.pt
 !models/mnist_gan.pt
+!models/cifar10_diffusion.pt
+!models/cifar10_energy.pt

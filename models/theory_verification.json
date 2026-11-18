@@ -1,0 +1,113 @@
+{
+  "python_version": "3.12.13",
+  "pytorch_version": "2.14.0",
+  "device": "cpu",
+  "q2": {
+    "frequencies": [
+      1.0,
+      0.1,
+      0.01,
+      0.001
+    ],
+    "interleaved_sin_cos": [
+      0.8414709848078965,
+      0.5403023058681398,
+      0.09983341664682813,
+      0.9950041652780257,
+      0.00999983333416666,
+      0.9999500004166653,
+      0.000999999833333341,
+      0.9999995000000417
+    ],
+    "concatenated_sin_then_cos": [
+      0.8414709848078965,
+      0.09983341664682813,
+      0.00999983333416666,
+      0.000999999833333341,
+      0.5403023058681398,
+      0.9950041652780257,
+      0.9999500004166653,
+      0.9999995000000417
+    ]
+  },
+  "q4": {
+    "spatial_resolutions": [
+      64,
+      32,
+      16,
+      8
+    ],
+    "verified_bottleneck_shape": [
+      1,
+      32,
+      8,
+      8
+    ],
+    "convolution": "kernel=3, stride=2, padding=1"
+  },
+  "q5": {
+    "known_noise_mse": 1.5,
+    "known_noise_mae": 1.0,
+    "course_practical_loss": "L1 / mean absolute error",
+    "submitted_implementation_loss": "mean squared error"
+  },
+  "q6": {
+    "x_grad": [
+      7.0
+    ],
+    "requires_grad_false_x_grad": null,
+    "requires_grad_false_y_requires_grad": false,
+    "requires_grad_false_backward_error": "element 0 of tensors does not require grad and does not have a grad_fn",
+    "torch_tensor_default_requires_grad": false
+  },
+  "q7": {
+    "original_x_grad": [
+      7.0
+    ],
+    "original_w_grad": null,
+    "fixed_x_grad": [
+      7.0
+    ],
+    "fixed_w_grad": [
+      4.0,
+      2.0
+    ]
+  },
+  "q8": {
+    "detached_z_requires_grad": false,
+    "original_backward_error": "element 0 of tensors does not require grad and does not have a grad_fn",
+    "fixed_x_grad": [
+      6.0
+    ],
+    "reattached_leaf_x_grad": null,
+    "reattached_leaf_z_grad": [
+      2.0
+    ]
+  },
+  "q9": {
+    "first_backward_x_grad": [
+      2.0
+    ],
+    "second_backward_x_grad": [
+      5.0
+    ],
+    "after_reset_then_backward_x_grad": [
+      3.0
+    ]
+  },
+  "submitted_implementation_check": {
+    "source": "app/diffusion.py",
+    "q2_embedding_matches": true,
+    "schedule_positive_and_strictly_decreasing": true,
+    "add_noise_matches_equation": true,
+    "exact_noise_recovers_clean_with_float32_tolerance": true,
+    "unet_verified_output_shape": [
+      2,
+      3,
+      32,
+      32
+    ],
+    "unet_parameters_were_random": true
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,535 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-18T01:44:15.372753+00:00",
+  "container": "sps-genai-assignment4-verify",
+  "base_url": "http://127.0.0.1:8764",
+  "image_id": "sha256:8b982ecfe330102c92e1a4e3312fa75042c1404f64610cab3235672ad85ea5ec",
+  "health": "healthy",
+  "host_mounts": [],
+  "http_checks": [
+    {
+      "method": "GET",
+      "path": "/",
+      "payload": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0219
+    },
+    {
+      "method": "GET",
+      "path": "/docs",
+      "payload": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0017
+    },
+    {
+      "method": "GET",
+      "path": "/openapi.json",
+      "payload": null,
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0237
+    },
+    {
+      "method": "POST",
+      "path": "/generate",
+      "payload": {
+        "start_word": "the",
+        "length": 8
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0024
+    },
+    {
+      "method": "POST",
+      "path": "/embedding",
+      "payload": {
+        "word": "apple"
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0054
+    },
+    {
+      "method": "POST",
+      "path": "/generate-image",
+      "payload": {
+        "num_samples": 1,
+        "seed": 42
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0453
+    },
+    {
+      "method": "POST",
+      "path": "/classify",
+      "expected_status": 200,
+      "actual_status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 50
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 1.6399
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 50
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 1.5915
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 1,
+        "seed": 43,
+        "steps": 1
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0074
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 0
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0015
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 17
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.001
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0024
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": "4"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0032
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "num_samples": 1.5
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "seed": -1
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0019
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "seed": 4294967296
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "seed": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.001
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "seed": "42"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.001
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "steps": 0
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0011
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "steps": 101
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "steps": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.001
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "steps": 2.5
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0011
+    },
+    {
+      "method": "POST",
+      "path": "/generate-diffusion",
+      "payload": {
+        "steps": "4"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 256
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.4953
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 256
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.4896
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 1,
+        "seed": 43,
+        "steps": 1
+      },
+      "expected_status": 200,
+      "actual_status": 200,
+      "seconds": 0.0023
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 0
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 17
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": "4"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "num_samples": 1.5
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "seed": -1
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "seed": 4294967296
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "seed": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0009
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "seed": "42"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "steps": 0
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "steps": 1001
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0011
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "steps": true
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0008
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "steps": 2.5
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0016
+    },
+    {
+      "method": "POST",
+      "path": "/generate-energy",
+      "payload": {
+        "steps": "4"
+      },
+      "expected_status": 422,
+      "actual_status": 422,
+      "seconds": 0.0007
+    }
+  ],
+  "generations": {
+    "diffusion": {
+      "request": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 50
+      },
+      "png_size": [
+        138,
+        138
+      ],
+      "png_mode": "RGB",
+      "png_sha256": "e597ab5279d937468ea90bb6cf920b837b54db87c30351f9434c887a7db36780",
+      "same_seed_reproducible_within_container": true,
+      "response_headers": {
+        "x-model-type": "diffusion",
+        "x-dataset": "CIFAR-10",
+        "x-model-epoch": "10",
+        "x-train-count": "50000",
+        "x-num-samples": "16",
+        "x-seed": "42",
+        "x-sampling-steps": "50",
+        "x-image-size": "32x32"
+      },
+      "checkpoint_matches_local_sha256": true,
+      "checkpoint": {
+        "sha256": "2f409dc8bfd911b3fab9efed10acf0ad48ab1c4737f462039e2ebec05db1b44f",
+        "model_type": "diffusion",
+        "dataset": "CIFAR-10",
+        "epoch": 10,
+        "train_count": 50000,
+        "model_config": {
+          "image_size": 32,
+          "base_channels": 32,
+          "embedding_dim": 32,
+          "timesteps": 200
+        },
+        "training_config": {
+          "epochs": 10,
+          "batch_size": 128,
+          "learning_rate": 0.0002,
+          "optimizer": "AdamW",
+          "weight_decay": 0.0001,
+          "ema_decay": 0.995,
+          "seed": 42,
+          "loss": "noise prediction MSE",
+          "schedule": "cosine, s=0.008",
+          "augmentation": "random horizontal flip",
+          "max_batches": null
+        }
+      }
+    },
+    "energy": {
+      "request": {
+        "num_samples": 16,
+        "seed": 42,
+        "steps": 256
+      },
+      "png_size": [
+        138,
+        138
+      ],
+      "png_mode": "RGB",
+      "png_sha256": "9fd7beb8f6ff304bca502495614234d1653b171bba0cdc72d1626db0f03ee57d",
+      "same_seed_reproducible_within_container": true,
+      "response_headers": {
+        "x-model-type": "energy",
+        "x-dataset": "CIFAR-10",
+        "x-model-epoch": "10",
+        "x-train-count": "50000",
+        "x-num-samples": "16",
+        "x-seed": "42",
+        "x-sampling-steps": "256",
+        "x-image-size": "32x32"
+      },
+      "checkpoint_matches_local_sha256": true,
+      "checkpoint": {
+        "sha256": "35c0765560df75de3f936a2df32a72574997b995e8fca892725caea57b11f232",
+        "model_type": "energy",
+        "dataset": "CIFAR-10",
+        "epoch": 10,
+        "train_count": 50000,
+        "model_config": {
+          "base_channels": 16,
+          "step_size": 10.0,
+          "noise_std": 0.005
+        },
+        "training_config": {
+          "batch_size": 128,
+          "langevin_steps": 60,
+          "step_size": 10.0,
+          "noise_std": 0.005,
+          "energy_regularization_alpha": 0.1,
+          "replay_capacity": 8192,
+          "restart_probability": 0.05,
+          "optimizer": "Adam",
+          "learning_rate": 0.0001,
+          "betas": [
+            0.0,
+            0.999
+          ],
+          "gradient_norm_clip": 0.1,
+          "seed": 42,
+          "input_normalization": "uint8 / 127.5 - 1",
+          "max_batches": null
+        }
+      }
+    }
+  },
+  "reproducibility_scope": "Repeated HTTP requests in this exact container; host/runtime pixel equality is not assumed."
+}

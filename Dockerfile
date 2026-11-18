@@ -11,9 +11,12 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-cache
 
 FROM dependencies AS runtime
+ENV OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 COPY app ./app
 COPY models/cifar10_cnn.pt ./models/cifar10_cnn.pt
 COPY models/mnist_gan.pt ./models/mnist_gan.pt
+COPY models/cifar10_diffusion.pt ./models/cifar10_diffusion.pt
+COPY models/cifar10_energy.pt ./models/cifar10_energy.pt
 EXPOSE 80
 HEALTHCHECK --interval=10s --timeout=5s --start-period=60s --retries=6 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:80/', timeout=3)"

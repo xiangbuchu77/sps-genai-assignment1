@@ -1,0 +1,61 @@
+{
+  "dataset": "CIFAR-10",
+  "split": "official training split",
+  "train_count": 50000,
+  "epochs": 10,
+  "full_training": true,
+  "examples_processed": 500000,
+  "optimizer_steps": 3910,
+  "parameter_count": 1762755,
+  "model_config": {
+    "image_size": 32,
+    "base_channels": 32,
+    "embedding_dim": 32,
+    "timesteps": 200
+  },
+  "training_config": {
+    "epochs": 10,
+    "batch_size": 128,
+    "learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "weight_decay": 0.0001,
+    "ema_decay": 0.995,
+    "seed": 42,
+    "loss": "noise prediction MSE",
+    "schedule": "cosine, s=0.008",
+    "augmentation": "random horizontal flip",
+    "max_batches": null
+  },
+  "device": "mps",
+  "python": "3.12.13",
+  "torch": "2.14.0",
+  "torchvision": "0.29.0",
+  "final_epoch": {
+    "epoch": 10,
+    "examples": 50000,
+    "updates": 391,
+    "noise_mse": 0.06772839592456818,
+    "seconds": 51.93571291631088
+  },
+  "evaluation": {
+    "split": "first 1000 official test images, no checkpoint selection",
+    "fixed_noise_seed": 907,
+    "untrained_noise_mse": 0.9990309648513794,
+    "trained_ema_noise_mse": 0.0622048807144165
+  },
+  "sampling": {
+    "method": "DDIM eta=0",
+    "steps": 50,
+    "seed": 1234,
+    "count": 64,
+    "filtered": false,
+    "image_shape": [
+      3,
+      32,
+      32
+    ]
+  },
+  "elapsed_seconds": 535.954326458741,
+  "checkpoint_sha256": "2f409dc8bfd911b3fab9efed10acf0ad48ab1c4737f462039e2ebec05db1b44f",
+  "limitations": "Small educational model. No FID/IS or semantic image-quality guarantee is claimed."
+}

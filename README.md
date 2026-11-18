@@ -1,119 +1,133 @@
-# Assignment 3: Image Generation
+# Assignment 4: Advanced Image Generation
 
 Jiajun Shen | js6890
 
-GitHub: https://github.com/xiangbuchu77/sps-genai-assignment1/tree/assignment3-gan
+GitHub: https://github.com/xiangbuchu77/sps-genai-assignment1/tree/assignment4-advanced-images
 
-- [Written answers and results](Assignment3_Submission.pdf)
-- [Editable written answers](Assignment3_Answers.md)
-- [GAN architecture](app/gan.py), [training](train_gan.py), and [image inference](app/digit_generator.py)
-- [API](app/main.py), [training history](models/gan_training_history.json), and [run settings](models/gan_metrics.json)
-- [Generated samples](examples/mnist_generated.png) and [Docker HTTP verification](models/gan_api_verification.json)
+- [Submission report and nine answers](Assignment4_Submission.pdf)
+- [Editable theory answers](Assignment4_Theory.md)
+- [Diffusion model](app/diffusion.py) and [training](train_diffusion.py)
+- [Energy model and Langevin sampler](app/energy.py) and [training](train_energy.py)
+- [API](app/main.py) and [checkpoint-backed image service](app/advanced_generator.py)
+- [Diffusion run](models/diffusion_metrics.json), [energy run](models/energy_metrics.json), [Docker HTTP verification](models/advanced_api_verification.json)
+- Unfiltered samples: [diffusion](examples/cifar10_diffusion.png), [energy](examples/cifar10_energy.png)
 
-## Run the API
+## Run the API with Docker
 
-The trained checkpoint is included. No training or GPU is required for inference.
+Both trained CIFAR-10 checkpoints and the earlier CNN/GAN checkpoints are included.
+CPU inference needs no GPU, dataset, training step, or host model mount.
 
 ```bash
-git clone --branch assignment3-gan --single-branch https://github.com/xiangbuchu77/sps-genai-assignment1.git
+git clone --branch assignment4-advanced-images --single-branch https://github.com/xiangbuchu77/sps-genai-assignment1.git
 cd sps-genai-assignment1
-docker build -t sps-genai-assignment3 .
-docker run --rm -p 127.0.0.1:8000:80 sps-genai-assignment3
+docker build -t sps-genai-assignment4 .
+docker run --rm --name sps-genai-assignment4 -p 127.0.0.1:8764:80 sps-genai-assignment4
 ```
 
-Open http://127.0.0.1:8000/docs. Use **POST /generate-image** with:
-
-```json
-{"num_samples":16,"seed":42}
-```
-
-The response is a grayscale PNG grid of generated 28 x 28 images:
+Open http://127.0.0.1:8764/docs. The first build needs Internet for dependencies
+and the existing spaCy English word-vector package. Model weights are embedded.
 
 ```bash
-curl -X POST http://127.0.0.1:8000/generate-image \
+curl -X POST http://127.0.0.1:8764/generate-diffusion \
   -H 'Content-Type: application/json' \
-  -d '{"num_samples":16,"seed":42}' --output generated_digits.png
+  -d '{"num_samples":16,"steps":50,"seed":42}' --output diffusion.png
+
+curl -X POST http://127.0.0.1:8764/generate-energy \
+  -H 'Content-Type: application/json' \
+  -d '{"num_samples":16,"steps":256,"seed":42}' --output energy.png
 ```
 
-`num_samples` is an integer from 1 to 64; `seed` is an integer from 0 to
-4294967295. The headers `X-Num-Samples`, `X-Seed`, and `X-Model-Epoch` describe
-the response. Requests use an independent random generator; the same seed
-reproduces the same result on the same runtime. No digit class is specified:
-this is an unconditional GAN.
+Both responses are RGB PNG grids of 32 x 32 images. `num_samples` accepts
+integers 1-16; `seed` accepts integers 0-4294967295. Diffusion `steps` accepts
+1-100 (default 50); energy `steps` accepts 1-1000 (default 256). These are
+unconditional models: no class label is requested or selected. More sampling
+steps do not guarantee higher semantic image quality.
 
-The existing `GET /`, `POST /generate`, `POST /embedding`, and `POST /classify`
-endpoints remain available. The image embeds the GAN and earlier CNN weights.
-The first build needs Internet access for dependencies and the existing spaCy model.
+Headers identify the model, dataset, training epoch/count, sample count, steps,
+seed and native image size. Request-local RNGs make repeated requests with the
+same arguments reproducible within the same runtime without reseeding global
+RNG state. Each model serializes its sampling requests. Pixel equality across
+devices or PyTorch versions is not promised.
 
-To run locally with Python 3.12 and uv:
-
-```bash
-uv sync --frozen
-uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
-
-## Required architecture
-
-```text
-Generator:
-[B,100] -> Linear(100,6272) -> reshape [B,128,7,7]
--> ConvTranspose2d(128,64,4,2,1) -> BatchNorm2d(64) -> ReLU
--> ConvTranspose2d(64,1,4,2,1) -> Tanh -> [B,1,28,28]
-
-Discriminator:
-[B,1,28,28] -> Conv2d(1,64,4,2,1) -> LeakyReLU(0.2)
--> Conv2d(64,128,4,2,1) -> BatchNorm2d(128) -> LeakyReLU(0.2)
--> Flatten(6272) -> Linear(6272,1)
-```
-
-The generator has 765,761 parameters and the discriminator has 138,817.
-D returns logits during training; sigmoid gives a real/fake probability.
-`BCEWithLogitsLoss` includes sigmoid, so an additional sigmoid is not applied
-before the training loss.
+The earlier `GET /`, `POST /generate`, `POST /embedding`, `POST /classify`, and
+`POST /generate-image` routes remain available. The last is the MNIST GAN;
+the two new routes generate RGB CIFAR-10 samples.
 
 ## Training
 
-- Data: all 60,000 official MNIST training images; digit labels are ignored.
-- Input normalization: pixel / 127.5 - 1, matching the generator's Tanh range.
-- Latent noise: 100 independent standard-normal values per image.
-- Optimizers: separate Adam optimizers, learning rate 0.0002, betas (0.5, 0.999).
-- Batch size: 128; epochs: 30; seed: 42; device: Apple MPS.
-- One D update and one G update per batch, including the final partial batch.
-- D objective: BCE(real,1) + BCE(fake,0); G objective: BCE(D(G(z)),1).
+Each model runs 10 complete epochs on all 50,000 official CIFAR-10 training
+images, batch size 128, including the final partial batch: 391 updates per epoch.
+Labels are ignored. Native RGB32 pixels are mapped to [-1,1]. The scripts
+download/check the official dataset in `data/`. Test images are excluded from
+optimization; final diagnostics use the first 1,000 official test images with
+no checkpoint selection on those images.
 
-Reproduce the run:
+### Diffusion
+
+- Time-conditioned residual U-Net: widths 32, 64, 96, 128, GroupNorm and skip connections.
+- Interleaved sinusoidal timestep embedding, max period 10000.
+- 200-step cosine noise schedule and Gaussian-noise prediction with MSE.
+- AdamW, learning rate 0.0002, weight decay 0.0001, gradient-norm clip 1.0.
+- Random horizontal flips and EMA decay 0.995; inference uses EMA weights.
+- DDIM sampling with eta=0; the saved 64-image grid uses 50 sampling steps.
+- [Per-epoch history](models/diffusion_training_history.json).
+
+### Energy model
+
+- Four stride-2 convolutions with SiLU and a scalar energy head; lower energy represents a more plausible image.
+- Persistent replay capacity 8192; 5% uniform-noise restarts.
+- 60 Langevin steps per negative training chain: noise standard deviation 0.005, input-gradient clipping to [-0.03,0.03], step size 10, pixel clipping to [-1,1].
+- Contrastive loss: mean(E(real)) - mean(E(negative)), plus 0.1 times the sum of mean(E(real)^2) and mean(E(negative)^2).
+- Adam, learning rate 0.0001, betas (0,0.999), parameter gradient-norm clip 0.1.
+- Sampling freezes model parameters and restores flags/modes afterward. Autograd updates image inputs; no sigmoid is applied to energy scores.
+- The saved 64-image grid starts from uniform noise and uses 256 Langevin steps.
+- [Per-epoch history](models/energy_training_history.json).
+
+### Reproduce locally
+
+Python 3.12 is required. Automatic device selection prefers CUDA, then Apple
+MPS, then CPU. CPU training can be slower. Inference weights are supplied, so
+retraining is optional when testing the API.
 
 ```bash
-uv run python train_gan.py --epochs 30 --batch-size 128 --seed 42
+uv sync --frozen
+uv run python train_diffusion.py --epochs 10 --device auto
+uv run python train_energy.py --epochs 10 --device auto
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8764
 ```
 
-Data downloads into `data/`. The script saves both networks in
-`models/mnist_gan.pt`, per-epoch history, run settings, and a 64-image grid from
-fixed noise seed 1234. Temporary per-epoch previews are written to `tmp/assignment3/`.
-The checkpoint contains inference weights, not optimizer/RNG state for exact
-training resumption. Retraining updates the checkpoint and examples; rebuild
-Docker to include new weights. Results can vary across devices.
+JSON records include actual data counts, updates, losses, software versions,
+checkpoint hashes and diagnostics. The fixed final epoch is submitted.
+`--max-batches` is for diagnostics and is not used for the submitted models.
+Retraining replaces weights/examples; rebuild Docker afterward. Energy
+`--resume` restores weights, optimizer and history but restarts RNG/replay,
+so it does not exactly replay an uninterrupted run.
 
-All 64 final samples are shown without filtering. Many resemble digits, while
-some are ambiguous or distorted. No classifier accuracy, FID score, or full
-coverage of the digit distribution is claimed. GAN losses are training signals,
-not calibrated image-quality scores.
+All 64 displayed samples are included without filtering. These small educational
+models have limited sample quality. Diffusion images are blurry and suggest
+coarse forms. Energy samples show substantial noise and checkerboard artifacts;
+CIFAR-10 objects are not reliably recognizable. Noise MSE, contrastive loss and
+energy separation do not establish semantic image quality or normalized likelihood. No FID, Inception Score or photorealism claim is made.
 
-## Checks and written work
+## Verification
 
 ```bash
-uv run pytest tests/test_gan.py tests/test_cnn.py -q
+uv run pytest tests -q
+uv run python tools/verify_assignment4_theory.py
+uv run python tools/verify_assignment4_api.py \
+  --container sps-genai-assignment4 --base-url http://127.0.0.1:8764
 ```
 
-Checks cover the required layers and dimensions, gradients, adversarial updates,
-trained checkpoint inference, deterministic sampling without changing global
-random state or BatchNorm buffers, PNG/API agreement, and invalid requests.
-They also exercise the earlier CNN and text/embedding routes. Numerical checks
-verify the transposed-convolution and BatchNorm calculations in the written answers.
+Tests check diffusion embeddings/noising, parameter updates, EBM input gradients
+and energy descent, preservation of model state/global RNG, checkpoint loading,
+PNG responses, strict invalid-request rejection, and earlier endpoints. The
+Docker verifier checks actual HTTP responses, container health, absence of host
+mounts, repeated-request reproducibility, metadata, and checkpoint SHA-256 equality.
 
-Docker was built and queried over HTTP without host-mounted checkpoints; the
-saved PNG was compared with direct inference inside the same container.
-Details are in `models/gan_api_verification.json`.
+[Theory verification](models/theory_verification.json) records numerical answers
+and expected error paths. The report distinguishes the assignment's
+max-period-10000 encoding from the Week 8 notebook's separate noise-variance
+conditioning convention.
 
-The seven theory answers and full calculations are in the linked PDF and
-Markdown file. Earlier Assignment 1/2 documents and code remain available.
+Earlier reports: [Assignment 1](Assignment1_Submission.pdf),
+[Assignment 2](Assignment2_Submission.pdf), [Assignment 3](Assignment3_Submission.pdf).

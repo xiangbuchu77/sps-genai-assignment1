@@ -1,4 +1,4 @@
-"""Course FastAPI: text, embeddings, CIFAR-10 classification and MNIST generation."""
+"""Course FastAPI: text, embeddings, classification and trained image generators."""
 
 from contextlib import asynccontextmanager
 from typing import Annotated
@@ -8,6 +8,9 @@ from pydantic import BaseModel, Field, StringConstraints
 import spacy
 
 from app.bigram_model import BigramModel
+from app.advanced_generator import (
+    AdvancedGenerator, MAX_DIFFUSION_STEPS, MAX_ENERGY_STEPS, MAX_SAMPLES, MAX_SEED,
+)
 from app.classifier import ImageClassifier, InvalidImage
 from app.digit_generator import DigitGenerator
 
@@ -24,10 +27,14 @@ async def lifespan(app: FastAPI):
     )
     app.state.classifier = ImageClassifier()
     app.state.digit_generator = DigitGenerator()
+    app.state.diffusion_generator = AdvancedGenerator("diffusion")
+    app.state.energy_generator = AdvancedGenerator("energy")
     yield
     del app.state.nlp
     del app.state.classifier
     del app.state.digit_generator
+    del app.state.diffusion_generator
+    del app.state.energy_generator
 
 
 app = FastAPI(title="Applied Generative AI: Text and Image API", lifespan=lifespan)
@@ -68,6 +75,16 @@ class ImageClassificationResponse(BaseModel):
 class ImageGenerationRequest(BaseModel):
     num_samples: int = Field(default=16, ge=1, le=64, strict=True)
     seed: int = Field(default=42, ge=0, le=2**32 - 1, strict=True)
+
+
+class AdvancedGenerationRequest(BaseModel):
+    num_samples: int = Field(default=4, ge=1, le=MAX_SAMPLES, strict=True)
+    seed: int = Field(default=42, ge=0, le=MAX_SEED, strict=True)
+    steps: int = Field(default=50, ge=1, le=MAX_DIFFUSION_STEPS, strict=True)
+
+
+class EnergyGenerationRequest(AdvancedGenerationRequest):
+    steps: int = Field(default=256, ge=1, le=MAX_ENERGY_STEPS, strict=True)
 
 
 @app.get("/")
@@ -124,3 +141,27 @@ def generate_image(payload: ImageGenerationRequest, request: Request):
     return Response(content=service.png(payload.num_samples, payload.seed), media_type="image/png",
                     headers={"X-Num-Samples": str(payload.num_samples),
                              "X-Seed": str(payload.seed), "X-Model-Epoch": str(service.epoch)})
+
+
+@app.post("/generate-diffusion", response_class=Response,
+          responses={200: {"content": {"image/png": {}}, "description": "Generated CIFAR-10 RGB grid"}})
+def generate_diffusion(payload: AdvancedGenerationRequest, request: Request):
+    """Sample the trained unconditional diffusion model using 1–100 denoising steps."""
+    service = request.app.state.diffusion_generator
+    return Response(
+        content=service.png(num_samples=payload.num_samples, steps=payload.steps, seed=payload.seed),
+        media_type="image/png",
+        headers=service.headers(payload.num_samples, payload.steps, payload.seed),
+    )
+
+
+@app.post("/generate-energy", response_class=Response,
+          responses={200: {"content": {"image/png": {}}, "description": "Generated CIFAR-10 RGB grid"}})
+def generate_energy(payload: EnergyGenerationRequest, request: Request):
+    """Sample the trained unconditional energy model using 1–1000 Langevin steps."""
+    service = request.app.state.energy_generator
+    return Response(
+        content=service.png(num_samples=payload.num_samples, steps=payload.steps, seed=payload.seed),
+        media_type="image/png",
+        headers=service.headers(payload.num_samples, payload.steps, payload.seed),
+    )
