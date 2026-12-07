@@ -1,0 +1,16 @@
+{
+  "endpoint": "POST /generate_with_llm",
+  "decoder": "greedy",
+  "request": {
+    "start_word": "What do plants need to grow?",
+    "length": 40
+  },
+  "responses": {
+    "sft": " Plants are plants that are capable of producing food, and they are plants that are capable of producing food. Plants are plants that are capable of producing food, and they are plants that are capable of producing",
+    "rl": "- Plants need to grow in a specific way to produce food. Plants need to be able to produce food in a specific way. Plants need to be able to produce food in a specific way. Plants"
+  },
+  "rl_matches_requested_format": true,
+  "default_stage_matches_rl": true,
+  "invalid_requests_returning_422": 3,
+  "container_architecture": "linux/amd64"
+}

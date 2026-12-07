@@ -1,0 +1,737 @@
+{
+  "dataset": "blind",
+  "n_questions": 30,
+  "max_new_tokens": 40,
+  "sample_seed": 5562,
+  "batch_size": 4,
+  "batch_seed": "sample_seed plus first question's zero-based offset",
+  "sampling_temperature": 1.0,
+  "decoder_device": "mps",
+  "decoding": "full-vocabulary greedy and multinomial, EOS or token budget; raw decoded new tokens",
+  "criterion": "output.startswith('- ')",
+  "content_check": "prefix followed somewhere by a letter or digit",
+  "summary": {
+    "sft_greedy": {
+      "passes": 0,
+      "n": 30,
+      "rate": 0.0,
+      "format_with_content": 0,
+      "unique_answers": 30
+    },
+    "sft_sample": {
+      "passes": 0,
+      "n": 30,
+      "rate": 0.0,
+      "format_with_content": 0,
+      "unique_answers": 30
+    },
+    "rl_greedy": {
+      "passes": 30,
+      "n": 30,
+      "rate": 1.0,
+      "format_with_content": 30,
+      "unique_answers": 30
+    },
+    "rl_sample": {
+      "passes": 30,
+      "n": 30,
+      "rate": 1.0,
+      "format_with_content": 30,
+      "unique_answers": 30
+    }
+  },
+  "examples": [
+    {
+      "question_number": 1,
+      "sft_greedy": {
+        "text": " Droplets are formed by the action of a liquid or gas on the surface of a liquid or gas. They are called \"cold\" or \"cold\" because they are not heated by the air.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Droplets trap the moisture in the glass and trap water.",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- Droplets are formed by the action of a liquid or gas on the surface of a liquid or gas. They are called \"cold\" or \"cold\" liquids. They are also called \"cold",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Droplets act like galactose-factors. Galactose is water for purposes of drinking water but it also forms upon contact with water, like bacteria, crystals, and petals on",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 2,
+      "sft_greedy": {
+        "text": " A map legend is a text that tells the reader that a particular place or place is in the map. A map legend is a text that tells the reader that a particular place or place is in the",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A map's legend is a piece of data that describes a particular region, time, or landscape within a given data set. For example, if a map includes city (a municipality), state (a",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The legend is a representation of a particular place or place, such as a city, town, or country. It is a representation of the location of a particular place or place, such as a",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The legend tells the reader that a particular piece of terrain is important to the behavior of its users. These data include:",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 3,
+      "sft_greedy": {
+        "text": " The ocean lies between Australia and South America. The ocean is a part of the Earth's crust, and it is a part of the Earth's atmosphere. The ocean is a part of the Earth's",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The Atlantic Ocean, one of the world's premier Heading All-round oceans, is part of the American continent. The bottom half of the ocean is enclosed by a channel linking the continental United States",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The ocean lies between Australia and South America. The ocean is a part of the Earth's crust, and it is a part of the Earth's atmosphere. The ocean is a part of the Earth",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Australia comes first in the marine social group in terms of its geographic location on the continental shelf, the border between the islets of the western United States and California. But it also includes up to",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 4,
+      "sft_greedy": {
+        "text": " A library waiting list is a collection of libraries that are waiting for a specific time period. A library waiting list is a collection of libraries that are waiting for a specific time period. A library waiting list",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A Library waiting list is a list of libraries running in a specific sandboxed environment, that part of which is currently unknown unless the GC is removed. This list is then passed to your library's serial",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- A library waits for a user to log in. The library waits for the user to log in using a username and password. The library waits for the user to log in using a password. The",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Library waiting lists are a kind of interactive web-based system that allow users to run part of a Web application (such as a browser) simultaneously with the main website. Interactive networks are formed",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 5,
+      "sft_greedy": {
+        "text": " The spinning motion of a maple seed is the motion of the seed, which is the motion of the seed. The seed is the seed, and the seed is the seed.\n\nThe spinning motion",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " In the body and fruit, in parts and development, in the nucleus, the spinning motion of the seeds moves the fruit toward its destination.\n\n​",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The spinning motion of a maple seed is the motion of the seed, which is the motion of the seed. The seed is the seed, and the seed is the seed.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The spinning spin of a maple seed is usually the following: Lifting up to the thigh or (q) landing on base of leaf or (r) descending halfway down after the fenest",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 6,
+      "sft_greedy": {
+        "text": " Shadow is a concept that is not a concept. It is a concept that is not a concept. It is a concept that is not a concept. It is a concept that is not a concept.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " For edge cases, it can have no effect on the speed of a shadow movement, as defined by an applied duration. When a shadow completes a weave, the time it invokes its effect is not",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- Shadow is a type of object that can be used to determine the length of a shadow. It is a type of object that can be used to determine the length of a shadow. It is a",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Shadow is non-non-constant. It doesn't have any time, and the set-set-time assumption only allows reflection in certain abstract and time-consuming contexts.\n\nStruct",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 7,
+      "sft_greedy": {
+        "text": " You can keep a fitted sheet from slipping off the mattress by using a piece of fabric that is not attached to the mattress. This is called a \"slip-on\" fabric.\n\nSl",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " You can keep the sheet from slipping off as you would normally. You can also keep the sheet from slipping off easily by either sliding the sheet between two layers of mattress tape or using a rubber taping",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The sheet is not fitted with a sheet of plastic. It is made of a material called polypropylene. Polypropylene is a polypropylene material that is used in many products. It",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Most of the time, you don't need to keep a fitted sheet from slipping off the mattress. The imprimatur of the mattress pad can make the mattress more prone to slipping out of turn",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 8,
+      "sft_greedy": {
+        "text": " The plural of the English word 'mouse' is the plural of the word 'mouse' in the English language.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " An example of an English word that comes from an Anglo-Saxon word meaning \"mouse\" would be: \"mouse-damp sack\".\n\nThomas writes \"In in that case, the",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The plural of the English word 'mouse' is the plural of the word 'mouse' in the English language.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The plural of the English word comes from the Middle English word 'mouse' - see English.",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 9,
+      "sft_greedy": {
+        "text": " Bread dough rest is a method of making bread that is traditionally made with flour, sugar, and salt. It is a method of making bread that is traditionally made with bread, but it is also a",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " When baking bread, often you must allow bread dough to rest for at least 1-2 minutes before baking it. Otherwise, it will not rise well.\n\nPre-drying: if your",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- Bread dough rest is a method of making bread that is made from the dough that is stored in the refrigerator. It is a method of making bread that is made from the dough that is stored in",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- There are only two principal ways to rest bread:\n1). With slow-cooker devices. (A slow-cooker requires you to slow-cook the dough into a slow-cook",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 10,
+      "sft_greedy": {
+        "text": " A peninsula is a region of land that is surrounded by a series of mountains and valleys. The mountains and valleys are the main source of food and water for the people of the peninsula. The mountains and",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Dragon's Tooth is a borderline peninsula. Dragons' Tooth is like apply a kaleidoscope, with a few regional symbols to keep things simple, but here you have a map that tells you exactly how",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The peninsula is a peninsula, and it is a peninsula. It is a peninsula, and it is a peninsula. It is a peninsula, and it is a peninsula. It is a peninsula,",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Oregon and its surrounding territory:- Virginia and the Carolinas apply equally to land, but with a few exceptions:- Virginia has the tallest question mark anywhere, and a number of other states for",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 11,
+      "sft_greedy": {
+        "text": " Yes, a leap year has more days than an ordinary year.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Yes, leap years are more days than ordinary years in that they are an average stride number, on a par with the days in the year, but there is a caveat. Most people believe that a",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- Yes, a leap year has more days than an ordinary year.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- First, leap years are unit units of time in the mechanical sciences. Pan Am is the fastest, least-spurning story book, but there's probably no one faster than the Greeks Athens",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 12,
+      "sft_greedy": {
+        "text": " Because they are too small to be washed.\n\n1.1.1.1.1.1.1.1.1.1.1.1.1.1.1",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Many cold-weather clothes are constructed to prevent heat conversion into steam and thereby will not shrink. They are also more resistant to dehumidifiers and more resilient to cold temperatures.",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The reason is that the sweaters are so small that they can't be washed. The reason is that the sweaters are so small that they can't be washed. The reason is that the",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The blanket has a tendency toward shrinking at the top, framing the fabric, allowing it to sit better in the cold. It also helps you to maintain a tighter knit/cuffed fit, which",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 13,
+      "sft_greedy": {
+        "text": " The tempo of a song is determined by the tempo of the song. The tempo of a song is determined by the tempo of the song.\n\nThe tempo of a song is determined by the tempo",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The tempo to a song is something like a drum roll; it is broken up into discrete steps in a rhythmic fashion depending on the music arrangement. The simple technique of playing a rhythm drum will allow",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The tempo of a song is determined by the tempo of the song. The tempo of a song is determined by the tempo of the song.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Simple, always changing tempo. Dissonance is the term for broken notes. When a song stands at precisely one tempo, it is generally considered to have broken notes.\n\nFor example:",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 14,
+      "sft_greedy": {
+        "text": " The rider's head is the most important part of a bicycle. It is the head that controls the wheel, and it is the head that controls the wheel's movement. The head is the most important",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " They say so, but you can't actually steer it. The wheel is surface, and the rider doesn't need the traction bars to be in \"forced\" (just like a chain link driver cannot",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The rider's head is the only part of the bicycle that can steer. The rider's head is the only part of the bicycle that can steer.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The bicycle is a general-purpose machine for navigating and moving. A surface, such as a tree, can be painted in many different colors, such as red or white, so it's usually",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 15,
+      "sft_greedy": {
+        "text": " Lightning is a phenomenon that occurs when a lightning bolt strikes a building or structure. It is a phenomenon that occurs when a lightning bolt strikes a building or structure. It is a phenomenon that occurs when a",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The thunder introduced by Sam told God that the day when man will hear lightning will be an everlasting night. This is a prediction of God that comes from a sophisticated meteorite that was seen during the last",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- lightning is a type of lightning that is produced by the Earth's magnetic field. It is a type of lightning that is produced by the Earth's magnetic field. It is a type of lightning that",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- lightning is generated by the Earth's magnetic field, which is triggered by its rotating axis.\n\nHeat/Rotating Axis:\n\nFirst of all, we use:",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 16,
+      "sft_greedy": {
+        "text": " You can mark your place in a book by folding the page. You can also mark your place in a book by folding the page.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " If the page is folded perfectly, as it should be, then all the details of the book will work perfectly well in your hand.",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- You can mark your place in a book by folding the page. You can also mark your place in a book by folding the page.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- This is a common problem with \"real time\" book-keeping. It is common for bookkeeping to be fraught with errors. Waste of time and unnecessary attention is healthy and would discourage bookkeeping",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 17,
+      "sft_greedy": {
+        "text": " The pond is a place where water is trapped in a rock or rock formation. The island is a place where water is trapped in a rock or rock formation.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A pond is an exclusive land where people have a right to live. They don't have to have a place to live which means they can choose their own land, and that's exactly what they do",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The pond is a place where water is kept in a well, and the island is a place where water is kept in a well.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- One pond uses multiple layers of drainage and a storage area that is generally equal to the depth of the water. It which portion of water is swimming toward its destination and is assumed to be organic.",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 18,
+      "sft_greedy": {
+        "text": " The hands of an analog clock are not moving at the same speed as the hands of an analog clock. The hands of an analog clock are moving at a slower speed than the hands of an analog clock",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The hand of an analog clock on a desktop computer is subject to the theoretical behavior of various moving molecules, which are typically. Other molecules such as refrigerants act the same way, and at different speeds",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The hands of an analog clock are not connected to the ground. Instead, they are connected to a series of gears that move at different speeds. The gears are connected to a series of gears that",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- it is a good idea on some hardware to have very precise movements at certain speeds. However, it would be implied. Other means such as a formula can be used such as \"a constant speed",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 19,
+      "sft_greedy": {
+        "text": " The meeting is scheduled for noon.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The hour refers to the hour at which the session of the meeting will begin. The request is a request for an item in the proposed plan to be put in Metro's agenda. Submitted items include",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The meeting is scheduled for noon.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- In 12, 3, or 3:15 pm, a quarter hour before noon, the meeting begins at 5:15 pm (local time) in a Metro Half-Pint area near downtown",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 20,
+      "sft_greedy": {
+        "text": " A postcard is a piece of paper that is wrapped in a plastic bag. It is usually wrapped in a plastic bag and then placed in a sealed envelope. The bag is then placed in a sealed",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " An envelope is a chain of letters separated by a single letter. This indicates the letter's position on the chain graph. A letter (like a poster) typically has one or more half or fully surrounded",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- A postcard is a letter that is sent to a person's home or office. It is a letter that is sent to a person's home or office. It is a letter that is sent",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Whet it's a letter!- Your post is a letter or with a document and is placed on a postcard.",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 21,
+      "sft_greedy": {
+        "text": " A wooden spoon is a wooden spoon that is placed on a table or other surface that is used to hold a spoon. It is a wooden spoon that is placed on a table or other surface that is",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A magnet attracts a wooden spoon. In addition to being a moving source of electricity, magnets have many properties according to their properties, such as shape, speed, conductivity, and surface properties. However",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- No, a magnet does not attract a wooden spoon. A magnet does not attract a wooden spoon.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- No- No-\n\n5. Did a magnet fire a burning jigsaw puzzle?",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 22,
+      "sft_greedy": {
+        "text": " Because they are not as dense as they would like to be. They are more likely to drop their leaves in the spring, when the temperature is cooler.\n\nThe leaves of deciduous trees",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " When trees have a low carbon content, bark is when the tissue loses its bark and it turns white. This is a common event where there is no retraction effect as there's not a growing layer",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The leaves are not cut in the winter, but are cut in the summer. The leaves are cut in the summer, and the leaves are cut in the winter.\n\nThe leaves are cut",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- trees have a tendency to raise their bark. Therefore, in the summer when you see bark crawling up your window or mud sliding down through your window retentive as well as helping counter any possible",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 23,
+      "sft_greedy": {
+        "text": " Out of the blue means that you don't want to be rude or rude to someone. It means that you don't want to be rude to someone because you don't want to be rude to them",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Out of the blue is a product of human interaction, not human behavior. We need clear data to make an educated decision whether to talk about a cause or not. Unlikely topics include said topics,",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- In a conversation, you can say \"I'm out of the blue\" or \"I'm out of the blue.\" In a conversation, you can also say \"I'm out of the blue",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- This is a metaphor for everyday life: the current state of a country or a business or even a social group, a place or an object, a person or a thing. It said something like",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 24,
+      "sft_greedy": {
+        "text": " The strings on a piano are strings that are attached to the strings on the piano. The strings on a piano are strings that are attached to the strings on the piano.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A beautiful violin string from Midlauter Alta Herr Höss #20 that is traditionally used in Italy.\n\nSample:\n\nhttp://www.midlauter.",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The strings on a piano are strings that are attached to the strings on the piano. The strings on a piano are strings that are attached to the strings on the piano.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- It wouldn't be possible to have a string on a piano. A piano string can only be shaped into a brass string, which is made of lead, while a brass string can only be shaped",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 25,
+      "sft_greedy": {
+        "text": " A tailor can measure the length of a curved seam by using a ruler or measuring tape. A ruler or measuring tape is a device that measures the length of a curved seam by using a ruler or measuring",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A tailor would choose a curved seam that is 2 to 4 inches (0.6 to 0.8 centimeters) in length and is 45 to 60 inches (25 cm) in diameter. A tailor",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The tailor can measure the length of a curved seam by using a ruler or measuring tape. The measurement is made by using a ruler or measuring tape. The measurement is made by using a ruler or",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- The tailor can measure the length of a curved seam based on (1) measurements of the nature, design, and features of the material, the thickness, and the various dimensions (fig. 4",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 26,
+      "sft_greedy": {
+        "text": " Daylight Saving Time (DST) is the time period in which the Earth's surface is covered by a layer of ice. The amount of time between the equator and the sun is called the \"",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Northern Hemisphere (NHC) daylight has a length of 21.3 days per year. Over a duration of 21.3 days you can see up to 70,000 miles (81,000 km",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The length of daylight in the equator is determined by the following equation:\n\n- The length of daylight in the equator is determined by the following equation:\n\n- The length of",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- This is the maximum length daylight has left between noon and 1 p.m. The latitude of the equator consists of the point at which daylight has passed through the earth's atmosphere (on a",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 27,
+      "sft_greedy": {
+        "text": " Because trains are designed to be run on a single track. The number of tracks on a train is the number of trains on the track. The number of tracks on a train is the number of trains",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " The idea is simple: You want station numbers to vary as much as possible without having to pay extra to know how many tracks and platforms are in each station.\n\nWhile that may seem like a",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- Train stations give each platform a number. Train stations are designed to be used by train drivers, and they are designed to be used by passengers. Train stations are designed to be used by passengers,",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- Train stations would be able to choose between one or more of the above four numbers, it seems to me like this would be a fun way to give the artists a visual representation of what each station",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 28,
+      "sft_greedy": {
+        "text": " Two triangles have the same area.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " Two triangles are not part of the same triangle, neither did two triangles in the same place in Solon's Solon. The word \"nucleus\" in the Greek letter m syn. means",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The triangle is the same as the square. The square is the same as the triangle.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- This is not a mathematical question but a mathematical one. The triangle in question is its area. The triangle in question is also called its cross-sectional area.",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 29,
+      "sft_greedy": {
+        "text": " A portrait is a picture that is made of a person's face, body, or features. A portrait is a portrait that is made of a person's face, body, or features.",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " A portrait is a piece of art prepared by hand and housed in a special compartments. The illustration occupies a unique position within the realm of picture painting and use is limited only by the imagination of its",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The key to a good portrait is the quality of the subject. A good portrait is a portrait that shows the person in the picture, not the person in the background. A good portrait is a",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- It comes from the womb, not from the breast.\n\n1. \"Teresa\", a word that often seems to affect people at a newborn's birth:\n\n1. \"Te",
+        "format": true,
+        "format_with_content": true
+      }
+    },
+    {
+      "question_number": 30,
+      "sft_greedy": {
+        "text": " A thermos is a device that heats a tea to a certain temperature. It is a device that heats a tea to a certain temperature. It is a device that heats a tea to a certain temperature",
+        "format": false,
+        "format_with_content": false
+      },
+      "sft_sample": {
+        "text": " This is controversial. There are scientific studies that show that a thermos slows the temperature of hot tea, but only because the temperature difference between the hot and boiling water is so small.",
+        "format": false,
+        "format_with_content": false
+      },
+      "rl_greedy": {
+        "text": "- The thermos is a device that heats the tea to a certain temperature. It is a device that is used to cool the tea. It is a device that is used to cool the tea.",
+        "format": true,
+        "format_with_content": true
+      },
+      "rl_sample": {
+        "text": "- When the temperature of the tea is at its highest point (O2), it cools down somewhat, leaving the tea and water in its \"meridians.\"",
+        "format": true,
+        "format_with_content": true
+      }
+    }
+  ],
+  "sft_adapter_sha256": "b73520d97227f6bb6ea47ed443b122c0b753137c88668da1f089f315958525f4",
+  "rl_adapter_sha256": "5953dd4585f38c7d31acef23179eacccf52bfb1dd8d4ad55d923784be203993b"
+}

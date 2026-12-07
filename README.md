@@ -1,3 +1,75 @@
+# Assignment 5 · From Generation to Reasoning
+
+Jiajun Shen (js6890) · APAN PS5560 · December 2026
+
+The task is to make a GPT-2 question-answering model begin its answer with a Markdown bullet: a hyphen followed by a space (`- `). The default endpoint returns the model's decoded tokens. Both the supervised and reinforcement-learning checkpoints are included.
+
+[Assignment 5 report and worked theory answers](Assignment5_Submission.pdf) · [Training and evaluation code](assignment5/) · [GitHub branch](https://github.com/xiangbuchu77/sps-genai-assignment1/tree/codex/assignment5-rl)
+
+### Run the API
+
+From the extracted submission folder, run the following commands. To obtain the same source from GitHub, clone the linked branch first. The initial build downloads the locked Python environment and the checksum-verified GPT-2 weights (about 548 MB). Subsequent inference runs on CPU with the weights inside the image.
+
+```bash
+docker build -t sps-genai-assignment5 .
+docker run --rm --name sps-genai-assignment5 -p 127.0.0.1:8765:80 sps-genai-assignment5
+```
+
+In a second terminal, run:
+
+```bash
+curl -sS http://127.0.0.1:8765/generate_with_llm \
+  -H 'Content-Type: application/json' \
+  -d '{"start_word":"What do plants need to grow?","length":40}'
+python3 assignment5/check_api.py http://127.0.0.1:8765
+```
+
+The existing Module 9 request keys are `start_word` (the entire question) and `length` (maximum new tokens, 1–96). The optional `stage` is `rl` by default. Use `"stage":"sft"` to query the supervised baseline with the same greedy decoder. Each response contains `generated_text` and `stage`. Interactive API documentation is available at <http://127.0.0.1:8765/docs>.
+
+### Training and evaluation
+
+1. **Reconstruct the Module 9 baseline.** Starting from pretrained `openai-community/gpt2`, fit rank-8 LoRA projections in the last four attention blocks on 100 single-turn Nectar questions and their rank-1 answers. Optimize answer-token cross entropy for three epochs. The original classroom checkpoint was unavailable. The [manifest](assignment5/data/nectar_manifest.json) records the exact source rows, revision, and hash.
+2. **Post-train the answer format.** On 20 different Nectar prompts, sample actions from the current policy and optimize a REINFORCE objective with a leave-one-out baseline and a KL penalty. First train a vocabulary-wide bias on the initial answer token to learn the hyphen. Then freeze it and train a second-position bias to reward a leading space followed by lexical content. Later positions use the supervised GPT-2 distribution conditioned on the generated prefix. Inference uses the full vocabulary at every position.
+3. **Measure the decoded response.** A pass requires the literal characters `- ` at the start of the decoded answer. A separate indicator checks that a letter or digit occurs after the prefix. We used 20 development prompts to investigate missing spaces, then froze the final checkpoint and evaluated both models on 30 separately authored questions. Each condition generates one answer per question, stopping at EOS or 40 new tokens. The sampled decoder draws from the full distribution at temperature 1.
+
+[Supervised training](assignment5/results/sft_training.json) · [First-token update](assignment5/results/rl_v1_training.json) · [Second-token update](assignment5/results/rl_v2_training.json) · [Frozen model and test-set hashes](assignment5/results/freeze.json) · [All blind-test outputs](assignment5/results/heldout.json)
+
+### Results
+
+| Strict bullet prefix on the 30 blind questions | Supervised GPT-2 | RL GPT-2 |
+| --- | ---: | ---: |
+| Greedy decoding (API default) | 0/30 | 30/30 |
+| One random sample per question | 0/30 | 30/30 |
+
+Each of the 30 post-trained answers in each condition included a letter or digit after the bullet. The first-position-only policy had passed 15/20 greedy and 17/20 sampled on development. Learning the second-position distribution raised both development counts to 20/20. These 20 prompts informed model selection and are excluded from the blind counts.
+
+Question 19 asks for the time a quarter hour before noon. The greedy RL response was `- The meeting is scheduled for noon.` It earns the format reward but misses the correct time, 11:45 a.m. The experiment measures format following. The small GPT-2 model can repeat itself or give incorrect answers.
+
+The live HTTP checks queried both checkpoints, verified the default response and three invalid requests, and ran on [Linux ARM64](assignment5/results/docker_http.json) and [Linux AMD64](assignment5/results/docker_http_amd64.json) containers.
+
+### Reproduce the run
+
+From the project root, install Python 3.12 and `uv`. The shipped checkpoints are ready for inference. The first three commands below reproduce the blind evaluation from those checkpoints, including the local base-weight download. The reported evaluation used `--device mps` on Apple Silicon. CPU is also supported. Numerical results may vary across devices.
+
+```bash
+base_dir="$HOME/.cache/assignment5/gpt2"
+uv run --frozen python assignment5/fetch_base.py "$base_dir"
+uv run --frozen python -m assignment5.evaluate --base-dir "$base_dir" --dataset blind
+```
+
+To repeat training, use a new copy of the project because the scripts write new checkpoints and metrics to `assignment5/`. The data preparation script downloads the pinned Nectar parquet, extracts the 140 selected examples and verifies their combined hash. The raw corpus is needed only for training and the Nectar development evaluation.
+
+```bash
+uv run assignment5/data/prepare_nectar.py
+uv run --frozen python -m assignment5.train_sft --base-dir "$base_dir" --device cpu
+uv run --frozen python -m assignment5.train_rl --base-dir "$base_dir" --device cpu
+uv run --frozen python -m assignment5.train_second --base-dir "$base_dir" --device cpu
+uv run --frozen python -m assignment5.evaluate --base-dir "$base_dir" --dataset development
+uv run --frozen python -m assignment5.evaluate --base-dir "$base_dir" --dataset blind --retrained-output /tmp/a5-retrained-results.json
+```
+
+Model and dataset sources: [OpenAI GPT-2](https://huggingface.co/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e) and [Nectar, Zhu et al. (2023)](https://huggingface.co/datasets/berkeley-nest/Nectar/blob/3c6b4c47fa1cc38869f9f32dce1699f7abad8b06/README.md).
+
 # Assignment 4: Advanced Image Generation
 
 Jiajun Shen | js6890

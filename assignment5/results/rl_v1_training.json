@@ -1,0 +1,98 @@
+{
+  "algorithm": "on-policy Monte Carlo REINFORCE with a leave-one-out prompt baseline and forward KL to SFT",
+  "reward": "1 iff decoded answer starts with a hyphen and ASCII space; 0 otherwise",
+  "steps": 130,
+  "seed": 5561,
+  "lr": 0.18,
+  "kl_coefficient": 0.006,
+  "batch_size": 8,
+  "rollouts_per_prompt": 4096,
+  "trainable_parameters": 50257,
+  "training_prompts": 20,
+  "history": [
+    {
+      "step": 1,
+      "mean_sampled_reward": 0.0,
+      "mean_hyphen_probability": 3.288602329121204e-06,
+      "mean_kl_nats": 0.0
+    },
+    {
+      "step": 11,
+      "mean_sampled_reward": 0.0,
+      "mean_hyphen_probability": 1.0934701094811317e-05,
+      "mean_kl_nats": 0.002006031107157469
+    },
+    {
+      "step": 21,
+      "mean_sampled_reward": 3.0517578125e-05,
+      "mean_hyphen_probability": 2.1559997549047694e-05,
+      "mean_kl_nats": 0.0022060945630073547
+    },
+    {
+      "step": 31,
+      "mean_sampled_reward": 0.0001220703125,
+      "mean_hyphen_probability": 9.950634557753801e-05,
+      "mean_kl_nats": 0.0018963334150612354
+    },
+    {
+      "step": 41,
+      "mean_sampled_reward": 0.001373291015625,
+      "mean_hyphen_probability": 0.0015453717205673456,
+      "mean_kl_nats": 0.011475803330540657
+    },
+    {
+      "step": 51,
+      "mean_sampled_reward": 0.031524658203125,
+      "mean_hyphen_probability": 0.04017782211303711,
+      "mean_kl_nats": 0.3929292559623718
+    },
+    {
+      "step": 61,
+      "mean_sampled_reward": 0.637969970703125,
+      "mean_hyphen_probability": 0.8123351335525513,
+      "mean_kl_nats": 9.680907249450684
+    },
+    {
+      "step": 71,
+      "mean_sampled_reward": 0.781097412109375,
+      "mean_hyphen_probability": 0.9680066108703613,
+      "mean_kl_nats": 12.782045364379883
+    },
+    {
+      "step": 81,
+      "mean_sampled_reward": 0.7921142578125,
+      "mean_hyphen_probability": 0.9958215951919556,
+      "mean_kl_nats": 12.837087631225586
+    },
+    {
+      "step": 91,
+      "mean_sampled_reward": 0.780975341796875,
+      "mean_hyphen_probability": 0.9937702417373657,
+      "mean_kl_nats": 12.480233192443848
+    },
+    {
+      "step": 101,
+      "mean_sampled_reward": 0.806884765625,
+      "mean_hyphen_probability": 0.995581865310669,
+      "mean_kl_nats": 12.838874816894531
+    },
+    {
+      "step": 111,
+      "mean_sampled_reward": 0.834228515625,
+      "mean_hyphen_probability": 0.9965919256210327,
+      "mean_kl_nats": 12.50482177734375
+    },
+    {
+      "step": 121,
+      "mean_sampled_reward": 0.781402587890625,
+      "mean_hyphen_probability": 0.9974219799041748,
+      "mean_kl_nats": 12.422843933105469
+    },
+    {
+      "step": 130,
+      "mean_sampled_reward": 0.803924560546875,
+      "mean_hyphen_probability": 0.9953626394271851,
+      "mean_kl_nats": 12.99616813659668
+    }
+  ]
+}

@@ -9,3 +9,7 @@
 !models/mnist_gan.pt
 !models/cifar10_diffusion.pt
 !models/cifar10_energy.pt
+!assignment5/
+!assignment5/*.py
+!assignment5/checkpoints/
+!assignment5/checkpoints/*.safetensors

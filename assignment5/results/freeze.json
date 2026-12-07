@@ -1,0 +1,9 @@
+{
+  "frozen_at_utc": "2026-12-07T21:29:17.999832+00:00",
+  "candidate": "two-position v2, selected after training and the 20-question development evaluation; no blind examples or outcomes consulted",
+  "frozen_rl_sha256": "5953dd4585f38c7d31acef23179eacccf52bfb1dd8d4ad55d923784be203993b",
+  "frozen_sft_sha256": "b73520d97227f6bb6ea47ed443b122c0b753137c88668da1f089f315958525f4",
+  "blind_file_sha256": "a6fdb81af4844a024cf0f4ff3e55a91f0e200cd397b92e55615447bd2f20176d",
+  "development_v2_sha256": "8823e0384d0d37419b6c83ca1061e8d1e0e013e6afa0a0d9c2bf115b8550b8e4",
+  "planned_test": "Run greedy and one full-vocabulary sample per independently authored question, with the same seed/batch configuration for SFT and RL, max 40 new tokens, and no subsequent tuning."
+}

@@ -1,0 +1,63 @@
+{
+  "algorithm": "on-policy REINFORCE, leave-one-out prompt baseline, conditional forward-KL regularization",
+  "initialize_from": "rl_prefix_v1.safetensors",
+  "initial_checkpoint_sha256": "9632e292d800015d4227e850967880bc5de429db3ecf7cd346f705623f6a0b60",
+  "trainable": "one shared, vocabulary-wide second-position logit bias; all previous weights frozen",
+  "trainable_parameters": 50257,
+  "steps": 80,
+  "rollouts_per_prompt": 2048,
+  "batch_size": 8,
+  "lr": 0.1,
+  "kl_coefficient": 0.04,
+  "seed": 5563,
+  "reward": "1 iff the first two sampled tokens begin with literal '- ' and the second token contains a letter or digit; 0 otherwise",
+  "evaluation_format": "raw generated text starts with '- ', independently of the lexical-content test",
+  "history": [
+    {
+      "step": 1,
+      "mean_training_reward": 0.71331787109375,
+      "mean_conditional_kl_nats": 0.0
+    },
+    {
+      "step": 11,
+      "mean_training_reward": 0.9261474609375,
+      "mean_conditional_kl_nats": 0.1431555598974228
+    },
+    {
+      "step": 21,
+      "mean_training_reward": 0.97149658203125,
+      "mean_conditional_kl_nats": 0.21746942400932312
+    },
+    {
+      "step": 31,
+      "mean_training_reward": 0.980712890625,
+      "mean_conditional_kl_nats": 0.25109538435935974
+    },
+    {
+      "step": 41,
+      "mean_training_reward": 0.98699951171875,
+      "mean_conditional_kl_nats": 0.25744161009788513
+    },
+    {
+      "step": 51,
+      "mean_training_reward": 0.9873046875,
+      "mean_conditional_kl_nats": 0.2986634373664856
+    },
+    {
+      "step": 61,
+      "mean_training_reward": 0.988525390625,
+      "mean_conditional_kl_nats": 0.2524779140949249
+    },
+    {
+      "step": 71,
+      "mean_training_reward": 0.99346923828125,
+      "mean_conditional_kl_nats": 0.2134321928024292
+    },
+    {
+      "step": 80,
+      "mean_training_reward": 0.9951171875,
+      "mean_conditional_kl_nats": 0.2051156759262085
+    }
+  ],
+  "checkpoint_sha256": "5953dd4585f38c7d31acef23179eacccf52bfb1dd8d4ad55d923784be203993b"
+}

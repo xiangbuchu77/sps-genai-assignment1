@@ -1,0 +1,419 @@
+{
+  "holdout_count": 20,
+  "max_new_tokens": 40,
+  "sample_seed": 5562,
+  "sampling_temperature": 1.0,
+  "decoding": "full-vocabulary greedy and multinomial, EOS or token budget; raw decoded new tokens",
+  "criterion": "output.startswith('- ')",
+  "summary": {
+    "sft_greedy": {
+      "passes": 0,
+      "n": 20,
+      "rate": 0.0,
+      "unique_answers": 20
+    },
+    "sft_sample": {
+      "passes": 0,
+      "n": 20,
+      "rate": 0.0,
+      "unique_answers": 20
+    },
+    "rl_greedy": {
+      "passes": 15,
+      "n": 20,
+      "rate": 0.75,
+      "unique_answers": 20
+    },
+    "rl_sample": {
+      "passes": 17,
+      "n": 20,
+      "rate": 0.85,
+      "unique_answers": 20
+    }
+  },
+  "examples": [
+    {
+      "source_index": 143732,
+      "sft_greedy": {
+        "text": " It means that the one-trick pony is a pony who has a specific skill or ability that makes her a one-trick pony. She is a one-trick pony who can perform",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " One-trick pony is essentially a result of a process known as amplification. One way to interpret this text is as follows: One on one has to perform two \"tricks,\" one for each",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- One-trick-pony means that a person is a one-trick-pony.",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- One-trick ponies are characterized by their abilities to switch forms and accuracy, where they can transform into their original form, or on the ground, using enhancements such as wings and joints which they",
+        "format": true
+      }
+    },
+    {
+      "source_index": 134638,
+      "sft_greedy": {
+        "text": " Breakfast is a great breakfast for kids because it's a time to rest, recharge, and recharge. It's also a great time to eat healthy and have a good time.\n\nBreak",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " One simple rule:\n\n1. Make sure your kids can find fruits, veggies and nuts within a given special space.",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "-Breakfasts are a great way to start a healthy lifestyle. They are a great way to start a healthy lifestyle. They are a great way to start a healthy lifestyle. They are a great",
+        "format": false
+      },
+      "rl_sample": {
+        "text": "- Children's breakfasts help kids learn to eat their vegetables and fruits, which are particularly important to early-term development. Here's one of the most common (and often overlooked) cooking break",
+        "format": true
+      }
+    },
+    {
+      "source_index": 9803,
+      "sft_greedy": {
+        "text": " A voice assistant is a device that allows you to record and send voice commands to your computer. It is a device that allows you to record and send voice commands to your computer. It is a device",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " The voice assistant works one-on-one in your brain's own special case, where it thinks, \"I want to hear things. My voice is a voice assistant but I feel like it would",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Voice assistants are a type of computer program that can be used to communicate with a human being. They are designed to be used in a variety of situations, such as:\n\n- A person",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "-Your vision is one of power. A voice assistant is a service that gives you power over a person, essentially. The only things you need to setup a voice assistant are physical lines and tactile cues",
+        "format": false
+      }
+    },
+    {
+      "source_index": 145095,
+      "sft_greedy": {
+        "text": " Studio Ghibli has made several films, including:\n\nThe Legend of Zelda: Breath of the Wild\n\nThe Legend of Zelda: Ocarina of Time\n\nThe Legend of Zelda",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Studio Ghibli has made several films, including K-ON! , and various video games. Due to their growth in the market, Studio Ghibli has recently established a corporate officer in Tokyo",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- The most recent film in the series, The Legend of Zelda: Breath of the Wild, is based on the manga by Studio Ghibli. The Legend of Zelda: Breath of the Wild is",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Studio Ghibli has been working with Steven Spielberg for years and is best known for part of these films, but hasn't always done good stuff with the franchise. Steven Spielberg also directed Argo",
+        "format": true
+      }
+    },
+    {
+      "source_index": 63181,
+      "sft_greedy": {
+        "text": " You can use the following command to restart a computer:\n\nsudo reboot\n\nNote: If you are using a Windows 7 or 8 computer, you can also use the following command to restart a",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " In the Virus and Hosters section, you will find the instructions to restart the computer. Then, in the Checkpoints section, you will find the instructions for restarting a computer. In the BIOS",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- You can use the following command to restart a computer:\n\nsudo reboot\n\nThis will restart the computer and restart the program.",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- The Virus and Hosters in your system usually do not require restart, as to their operating system (eg. Windows or OS X) they often use the bootloader to start the bootloader directly",
+        "format": true
+      }
+    },
+    {
+      "source_index": 163249,
+      "sft_greedy": {
+        "text": " The movie Singing In The Rain is a comedy about a group of people who are forced to live in a world where they are forced to sing in the rain. The group consists of a group of",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Jesse Saldana is instrumental in the title role in the film. Current director, Ryan Murphy, has applied for the role.\n\nSynopsis: Jesse Saldana, (The Simpsons) the",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "-\n\nSinging In The Rain is a movie about a group of people who are stranded on a remote island in the Pacific Ocean. The group is led by a young woman named Kim, who",
+        "format": false
+      },
+      "rl_sample": {
+        "text": "- \"Zimmieland is in this studio where he used to work, and she says they're talking about an American movie.\" It is weirder than Zimmieland because he's",
+        "format": true
+      }
+    },
+    {
+      "source_index": 65787,
+      "sft_greedy": {
+        "text": " Antelopes have wings, but they are not as large as the human body. They are more like a small bird than a large one.",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " An antelope has wings of one metre or more. When a bird manipulates an object, the bird's wings move either perpendicular to the ground or straight toward the ground. When used primarily for flight",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Antelope are large, herbivorous animals that live in the wild. They are also known as \"fossils\" because they are made from seeds. They are also known as \"f",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Animal wings:1. Rabbit:1: Rabbit:1: Rabbit:1\n2. Horse:1: Horse:1: Horse:1: Horse:1\n3. Land:",
+        "format": true
+      }
+    },
+    {
+      "source_index": 65740,
+      "sft_greedy": {
+        "text": " Trees are necessary to make a forest. Trees are necessary to make a forest. Trees are necessary to make a forest. Trees are necessary to make a forest. Trees are necessary to make a forest.",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " An example of an early forest is the head tree, Manon, the biggest member of the Triassic tree family; a forest of the Triassic period was spread around the world by birds, mag",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Trees are the most important part of a forest. They are the most important part of the forest because they are the most important part of the forest. They are the most important part of the forest",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Many trees are needed in a forest, and in a forest, the biggest trees are the ones that are most desired to forest by the natural logic of the system. For in that case, the",
+        "format": true
+      }
+    },
+    {
+      "source_index": 159302,
+      "sft_greedy": {
+        "text": " The first World Cup of soccer was played in Brazil in 1936. The first World Cup of soccer was played in the United States in 1936.",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " \"1932\" is the year that MLS officially began play ingame. This is the year the World Cup of soccer was actually played before Columbus became the first major US Super Bowl.\nThis wasn",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- The first World Cup of soccer was played in Brazil in 1936. The first World Cup of soccer was played in the United States in 1936.",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- National Trophy (1927): Sudbury, Québec, Canada. This historic game between the U.S., Canada and the United States was supposed to be the first ever national soccer game in",
+        "format": true
+      }
+    },
+    {
+      "source_index": 17697,
+      "sft_greedy": {
+        "text": " The first car was a car that was built by a German company called Daimler. It was a car that was built by a German company called Daimler. It was a car that was",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " George Alan Luebke, inventor of the car, invented the first automobile. Though he has a long and distinguished history of automotive engineering, there is no historical record of George Alan Lueb",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- The first car was a car that was built by a German company called Daimler. It was a car that was built by a German company called Daimler. It was a car that",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Alan Luebke:-\n\nIn 1894, a fellow at the University of South Carolina named Robert Parkes was working as a physics professor, and a group of students called for",
+        "format": true
+      }
+    },
+    {
+      "source_index": 7251,
+      "sft_greedy": {
+        "text": " convolution is a technique for generating a set of discrete, discrete, and discrete-valued functions. It is a technique for generating a set of discrete, discrete, and discrete-valued functions. It",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " how would you define convolution unit assignment? (in this example, i'd like to emphasize on the fact that the unit assignment should be done with = , since this is what splits the code into",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- i was five, i was five, i was five, i was five, i was five, i was five, i was five, i was five, i was five, i was five",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- mathematically, are convolutions given numbers (in this example, gates, stride spectrums, etc.) It's even possible to give terms to convolutions, e.g. the coordinates of",
+        "format": true
+      }
+    },
+    {
+      "source_index": 152857,
+      "sft_greedy": {
+        "text": " The ultimate answer to life, the universe, and everything is the universe. The universe is the place where we live, where we learn, where we live, where we live, where we live,",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Life, a fundamental truth of science, is a science that is grounded in natural laws, grounded in mathematics, grounded in natural science. Our world and all life are interconnected by nature, through laws of",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- The ultimate answer to life, the universe, and everything is the universe. The universe is the place where we live, where we learn, where we live, where we live, where we live",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "-The ultimate answer depends on the person and the situation that framing and confronting will attempt to address. The ideal majority of people are essentially content to accept, even hope for, the existence of life and",
+        "format": false
+      }
+    },
+    {
+      "source_index": 65752,
+      "sft_greedy": {
+        "text": " There are four types of pentominos:\n\n1. Aqueous: Aqueous pentominos are made from a mixture of water, sand, and sand. They are made from",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Pentominos can be divided into three versions:\n\nType 1: The pentominos in this type are based on the natural behavior of the animal. In addition to orthotonic proportions,",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "-1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1:1",
+        "format": false
+      },
+      "rl_sample": {
+        "text": "- 20 to 20 species per year, depending on the number of animals in the nest.",
+        "format": true
+      }
+    },
+    {
+      "source_index": 167193,
+      "sft_greedy": {
+        "text": " Brotherly love is a concept that is often used to describe the relationship between two people. It is a concept that is often used to describe the relationship between two people. It is a concept that is",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " They say so, because Alpha is connected with Eris: the brothers of Eris and Alpha are the living father mentioned above. Also, Eris is also the home.\n\nIf you want",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Brotherly love is a concept that is often used to describe the relationship between two people. It is a concept that is often used to describe the relationship between two people. It is a concept that",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "-\n\nThe worship of the Virgin Mary, which is the religious state of the human race, was a matter of religious judgment until the 9th century. Preaching. Rosary. Temple.",
+        "format": false
+      }
+    },
+    {
+      "source_index": 135906,
+      "sft_greedy": {
+        "text": " Salmon is a favorite side dish with salmon. It is a great side dish with salmon that is served with a side of salmon. It is a great side dish with salmon that is served with a side",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Salmon is a very popular side dish with many people who like to add a splash of sweet potatoes to their favorite dishes. Besides, it's packed with flavors, too.",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Salmon is a favorite among many people, especially in the U.S. and Canada. Salmon is a favorite among many people, especially in the U.S. and Canada.",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Salmon is very good when served cold or on a cold day and is particularly good in place of venison.\nHandmade:\nRecommended:",
+        "format": true
+      }
+    },
+    {
+      "source_index": 152821,
+      "sft_greedy": {
+        "text": " Hanukkah is a traditional Hanukkah feast, which is celebrated on the first day of Hanukkah. The traditional Hanukkah dish is served on the first day of",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " While the traditional dish is served during Hanukkah celebrations, all the dishes are served with a traditional traditional style of food, like a chicken broth, which takes a healthy and quick cooking break.",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Hanukkah is the traditional Hanukkah meal. It is served during Hanukkah celebrations, when the Hanukkah meal is served. The traditional Hanukkah",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- This traditional dish is served during Hanukkah celebrations in all of the major cities. Since Hanukkah is also commonly a day of fasting, people choose healthy and quick foods to serve",
+        "format": true
+      }
+    },
+    {
+      "source_index": 9822,
+      "sft_greedy": {
+        "text": " The birthday paradox is a paradox that is a paradox that is a paradox that is a paradox that is a paradox that is a paradox that is a paradox that is a paradox that is a paradox that is",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Birth paradox: which can apply to certain internal and external events that happen simultaneously.\nTo take a broad idea, the birthday paradox can be explained as:\n\nDiscovering Perfection or Perfection",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-",
+        "format": false
+      },
+      "rl_sample": {
+        "text": "- One of which is that both male and female want to have children together until they have definitive ages. This paradox is which causes one side of the equation to emphasize that men are going to get married",
+        "format": true
+      }
+    },
+    {
+      "source_index": 145033,
+      "sft_greedy": {
+        "text": " Neil Armstrong's words on the moon were: \"I am the first man on the moon.\"\n\nThe moon was not a sphere, but a sphere of ice and water. It was a sphere",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " \"Neil said that the moon gave everything\" (See also: \"Like an airplane eating a drum shell\" and \"Pluto's moon,\" from \"Robert Pringle's Planet Earth at Any Time",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "-\n\n1. \"The moon is a very small, rocky, and rocky planet. It is a very small, rocky, and rocky planet. It is a very small, rocky, and",
+        "format": false
+      },
+      "rl_sample": {
+        "text": "- He said \"I'd like some cigarettes to sit on my street.\"\n\n1. Neil Armstrong would have implied.\n1.1 Further proof that the phrase \"I'd like some cigarettes",
+        "format": true
+      }
+    },
+    {
+      "source_index": 152843,
+      "sft_greedy": {
+        "text": " The twenty-seventh letter in the English alphabet is the letter \"E\".",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " The twenty-seventh letter in the English alphabet is a consonant in three different readings: a straight line (a straight line is a consonant in three different readings: a straight line is a",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- The twenty-seventh letter in the English alphabet is the letter \"E\".",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- In this letter, \"original\" means that it never happens, in the sense that it has not been previously visited in any form in the original meaning, and that it has not happened in any",
+        "format": true
+      }
+    },
+    {
+      "source_index": 94300,
+      "sft_greedy": {
+        "text": " Rice is a hardy plant that is native to the United States and is considered a staple food in many parts of the world. It is also a staple food in many parts of the world. It",
+        "format": false
+      },
+      "sft_sample": {
+        "text": " Rice is easier to grow than wheat because it is called chickpeas or chickpea and is grown primarily in the wild.",
+        "format": false
+      },
+      "rl_greedy": {
+        "text": "- Rice is a staple food in the United States, and it is considered a staple food in many parts of the world. However, rice is not a staple food in the United States. It is",
+        "format": true
+      },
+      "rl_sample": {
+        "text": "- Whet it up, you can get it on chickpeas or with green beans and rice (well, not starting on chickpeas but starting with green beans). There are many simple recipes",
+        "format": true
+      }
+    }
+  ],
+  "sft_adapter_sha256": "b73520d97227f6bb6ea47ed443b122c0b753137c88668da1f089f315958525f4",
+  "rl_adapter_sha256": "9632e292d800015d4227e850967880bc5de429db3ecf7cd346f705623f6a0b60",
+  "dataset_role": "Development set; initially unseen for v1, then consulted to choose the v2 second-position update."
+}

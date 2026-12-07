@@ -7,4 +7,5 @@ tmp/
 *.zip
 .env
 data/
+!assignment5/data/
 models/split_indices.json

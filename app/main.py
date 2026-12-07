@@ -7,6 +7,7 @@ from fastapi import FastAPI, File, HTTPException, Request, Response, UploadFile
 from pydantic import BaseModel, Field, StringConstraints
 import spacy
 
+from app.qa_generator import router as qa_router
 from app.bigram_model import BigramModel
 from app.advanced_generator import (
     AdvancedGenerator, MAX_DIFFUSION_STEPS, MAX_ENERGY_STEPS, MAX_SAMPLES, MAX_SEED,
@@ -38,6 +39,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Applied Generative AI: Text and Image API", lifespan=lifespan)
+app.include_router(qa_router)
 
 corpus = [
     "The Count of Monte Cristo is a novel written by Alexandre Dumas. "
